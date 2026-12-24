@@ -2,20 +2,20 @@
 
 <!-- contents -->
 
-<p>This chapter goes through the CSS for the Discord chats in the last chapter: the window, the channel header, messages and their pictures, replies, reactions, spoilers, dividers, and the dark theme.</p>
+<p>This chapter goes through the CSS for the Discord chats in the <a href="discord.html">Discord</a> chapter: the window, the channel header, messages and their pictures, replies, reactions, spoilers, dividers, and the dark theme.</p>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
 <h3>Getting the CSS</h3>
 
-<p>The Discord CSS is here: <a href="css/discord.css">jockles.com/fic/megaskin/css/discord.css</a>. It needs the core CSS too, so paste the <a href="core-css.html">core</a> into your work skin first and this underneath it.</p>
+<p>The Discord CSS is here: <a href="css/discord.css">jockles.com/fic/megaskin/css/discord.css</a>. It needs Core 1 too, so paste the <a href="core-css.html">core</a> (Core 1) into your work skin first and this underneath it.</p>
 
 <h3>How the Module is Laid Out</h3>
 
 <p>The usual order - the main rules, Links, and Dark theme - with one extra part at the end, for parts borrowed from the other chat apps. Discord is the odd one out in a few ways:</p>
 
 <ul>
-  <li>It's built from the same parts as the other chat apps (<code>mob-header</code>, <code>row</code>, <code>avatar</code>, <code>who</code>, <code>msg</code>, <code>footer</code>), but with no bubbles: the messages are plain text beside a round picture.</li>
+  <li>It's built from the core's chat parts (<code>mob-header</code>, <code>row</code>, <code>avatar</code>, <code>who</code>, <code>msg</code>, <code>footer</code>), but with no bubbles: the messages are plain text beside a round picture.</li>
   <li>The little icons in the header and the message box are pictures hosted on squidge.org, not text.</li>
   <li>It uses <code>rem</code> for most sizes, where the other modules use <code>em</code>. A <code>rem</code> is the size of the page's normal text, so the sizes stay the same wherever the chat sits.</li>
 </ul>
@@ -92,7 +92,7 @@
   width: 1.5rem;
 }</code></pre>
 
-<p>The header is the same <code>mob-header</code> line as the other chat apps, made 56 pixels tall with a soft line under it, and kept on one line.</p>
+<p>The header is the core's <code>mob-header</code> line, made 56 pixels tall with a soft line under it, and kept on one line.</p>
 
 <details>
 <summary>How it works: the soft line and the symbol</summary>
@@ -252,7 +252,7 @@
 
 <pre><code>#workskin .dc .mob-body { padding: 0 0 0.5rem 0; }</code></pre>
 
-<p>Discord scrolls the same way as the other chat apps, using the core's <code>mob-body</code> rule (see <a href="core-css.html#heading">Scrolling</a>): the messages scroll and the header and chat box stay put. This rule only takes away the core's padding, because Discord's messages have their own.</p>
+<p>Discord scrolls using the core's <code>mob-body</code> rule (see <a href="core-css.html#heading">Scrolling</a>): the messages scroll and the header and message bar stay put. This rule only takes away the core's padding, because Discord's messages have their own.</p>
 
 <h3>Normal Messages</h3>
 
@@ -484,7 +484,7 @@
   border-top: thin solid rgba(79, 84, 92, 0.48);
 }</code></pre>
 
-<p>The date dividers are the same <code>mob-sys</code> line as the other chat apps, with a thin line on each side of the date.</p>
+<p>The date dividers are the core's <code>mob-sys</code> line, with a thin line on each side of the date.</p>
 
 <details>
 <summary>How it works: lines on both sides</summary>
@@ -603,7 +603,7 @@
   ...
 }</code></pre>
 
-<p>The voice note's markup is shared with the other chat apps (see <a href="core-css.html#heading">Voice Notes</a>). Discord turns it into a wide rounded pill and makes the play button a blue circle. It swaps the text sound bars for a picture of Discord's thin bars, and adds the 1X button and the speaker, so writers don't have to type them. The bars are drawn twice, a dim copy with a bright copy on top, and <code>half</code> or <code>played</code> sets how wide the bright one is. <code>short</code> and <code>long</code> swap in a shorter or longer picture. Dark mode swaps in light versions of the pictures. (I've cut the spacing and colours.)</p>
+<p>The voice message's markup comes from the core (see <a href="core-css.html#heading">Voice Messages</a>). Discord turns it into a wide rounded pill and makes the play button a blue circle. It swaps the text sound bars for a picture of Discord's thin bars, and adds the 1X button and the speaker, so writers don't have to type them. The bars are drawn twice, a dim copy with a bright copy on top, and <code>half</code> or <code>played</code> sets how wide the bright one is. <code>short</code> and <code>long</code> swap in a shorter or longer picture. Dark mode swaps in light versions of the pictures. (I've cut the spacing and colours.)</p>
 
 <details>
 <summary>How it works: flex</summary>
@@ -794,6 +794,10 @@
   <li><strong>Spoilers:</strong> <code>dc-spoiler</code> and <code>dc-spoiler-text</code>.</li>
   <li><strong>Mentions:</strong> <code>dc-mention</code> and <code>dc-role-mention</code>.</li>
   <li><strong>Dividers:</strong> <code>mob-sys</code>, <code>dc-new</code> and <code>dc-new-tag</code>.</li>
+  <li><strong>Calls:</strong> <code>call</code>, <code>call-bar</code>, <code>call-video</code> and <code>dc-profile-bar</code>.</li>
+  <li><strong>Voice messages:</strong> <code>voice</code>.</li>
+  <li><strong>Forwarded messages:</strong> <code>dc-fwd</code> and <code>fwd</code>.</li>
+  <li><strong>The start of a DM:</strong> <code>dc-start</code>, <code>dc-option</code> and <code>dc-servers</code>.</li>
   <li><strong>Extras:</strong> <code>dc-new-user</code>, <code>dc-bot</code>, <code>dc-tag</code>, and the typing dots (<code>dc-typing</code> and <code>typing-indicator</code>).</li>
 </ul>
 

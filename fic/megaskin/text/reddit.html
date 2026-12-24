@@ -1,4 +1,4 @@
-<p>This chapter is Reddit's phone app as it looks now: a thread with its comments, and a subreddit's page with its posts, in the light or dark theme. It needs the Reddit CSS and the core.</p>
+<p>This chapter is Reddit's phone app as it looks now: a thread with its comments, and a subreddit's page with its posts, in the light or dark theme. It needs Core 1 and the Reddit CSS.</p>
 
 <!-- contents -->
 
@@ -580,7 +580,7 @@
 <details>
 <summary>Options: the bar colour and a header picture</summary>
 
-<p>Every subreddit has its own colour. Add <code>bar-colour1</code> to <code>bar-colour10</code> to the box for one of the ten colours from the colour list (see <a href="core.html#heading">Character Appearances and Profiles</a>), or <code>bar-white</code> for white. It colours a thread's bar and a subreddit's banner, in the dark theme too:</p>
+<p>Every subreddit has its own colour. Add <code>bar-colour1</code> to <code>bar-colour10</code> to the box for one of the ten colours from the colour list (see <a href="core.html#heading">Initials in a Coloured Circle</a>), or <code>bar-white</code> for white. It colours a thread's bar and a subreddit's banner, in the dark theme too:</p>
 
 <div class="mob rd app bar-colour5">
   <p class="header">
@@ -650,7 +650,7 @@
 <details>
 <summary>Options: a half-written comment</summary>
 
-<p>For a comment someone is halfway through writing, like Luca's at the top of the chapter, add <code>typed</code> to the <code>rd-join</code>, write the words in place of "+ Join the conversation", and put a <code>send</code> span last inside it. The bar opens into a box, with the send button in its bottom corner. The <code>rd-on</code> line at the start is optional: it says which post you're replying to, with the title in <code>&lt;b&gt;</code>:</p>
+<p>For a comment someone is halfway through writing, like Luca's at the top of the chapter, add <code>typed</code> to the <code>rd-join</code>, write the words in place of "+ Join the conversation", and put a <code>send</code> span last inside it. The bar opens into a box, with the send button in its bottom corner. The <code>rd-on</code> line at the start is optional: it says which post the comment answers, with the title in <code>&lt;b&gt;</code>:</p>
 
 <div class="mob rd">
   <p class="footer">
@@ -1017,7 +1017,7 @@
 
 <pre><code>&lt;span class="who"&gt;BostonGarlicBread&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt;&lt;span class="flair"&gt;&lt;span class="hide"&gt;Flair: &lt;/span&gt;Bears, still bitter&lt;/span&gt;</code></pre>
 
-<p>A character usually has a different flair in each subreddit, so a profile can hold them for you. Use a <code>label</code> span with the profile class instead of the <code>flair</code> span (it's the same span Twitter/X uses for a fan account line). Type the flair in its hidden part for anyone reading with the workskin off, and add the subreddit's own word, like <code>flair-hockey</code>, to the box:</p>
+<p>A character usually has a different flair in each subreddit, so a profile can hold them for you. Use a <code>label</code> span with the profile class instead of the <code>flair</code> span. Type the flair in its hidden part for anyone reading with the workskin off, and add the subreddit's own word, like <code>flair-hockey</code>, to the box:</p>
 
 <pre><code>&lt;div class="mob rd flair-hockey"&gt;
 ...
@@ -1146,7 +1146,7 @@
   &lt;p class="rd-desc"&gt;News, highlights and arguments about hockey, from the NHL to your local rink.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>The button says Join, in blue, until you've joined. Add <code>joined</code> for the outlined Joined button, like Luca's. The green dot goes before the <code>rd-online</code> span.</p>
+<p>The button says Join, in blue, until the POV character has joined. Add <code>joined</code> for the outlined Joined button, like Luca's. The green dot goes before the <code>rd-online</code> span.</p>
 
 <h4>Sorting</h4>
 

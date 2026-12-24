@@ -1,4 +1,4 @@
-<p>This chapter goes through the CSS for the Classic Facebook looks in the last chapter.</p>
+<p>This chapter goes through the CSS for the Classic Facebook looks in the <a href="facebook-classic.html">Classic Facebook</a> chapter.</p>
 
 <!-- contents -->
 
@@ -16,6 +16,8 @@
 
 <h3>What Both Looks Share</h3>
 
+<h4>The Counts Line</h4>
+
 <pre><code>/* the counts are a line of their own: reactions on the left, comments and shares after them */
 #workskin .fbc13 .counts,
 #workskin .fbc17 .counts { display: block; float: none; height: auto; padding: 0.55em 0.8em; font-size: 0.85em; }
@@ -29,6 +31,8 @@
 #workskin .fbc17 .counts .word { display: none; }</code></pre>
 
 <p>The counts line stops floating on the right and becomes a line of its own, with every span showing: the reactions, the number, the comments and the shares, with a gap after each. 2017-19 hides the word Likes, and the names line for now.</p>
+
+<h4>The Buttons</h4>
 
 <pre><code>/* the buttons share the width and show their words, not their numbers */
 #workskin .fbc13 .stats,
@@ -47,11 +51,15 @@
 
 <p>The clickable Like is centred in its share of the row, the same as the other buttons.</p>
 
+<h4>Replies</h4>
+
 <pre><code>/* replies sit in from the comment, with no line down the side */
 #workskin .fbc13 .comment .comment::before,
 #workskin .fbc17 .comment .comment::before { display: none; }</code></pre>
 
 <p>This takes away the grey line down the left of a reply.</p>
+
+<h4>Four Photos</h4>
 
 <pre><code>/* four photos in the older looks: one big photo on top, three under it */
 #workskin .fbc13 .photos.four .photo,
@@ -65,11 +73,15 @@
 
 <p>Four photos become one big photo across the top and three smaller squares under it, each a third of the width.</p>
 
+<h4>The Carousel</h4>
+
 <pre><code>/* carousel cards in the older looks: square corners in 2013-16, a little rounding in 2017-19 */
 #workskin .fbc13 .card { border-color: #dddfe2; border-radius: 0; }
 #workskin .fbc17 .card { border-color: #dddfe2; border-radius: 4px; }</code></pre>
 
 <p>The carousel cards get a lighter edge, with square corners in 2013-16 and slightly rounded ones in 2017-19.</p>
+
+<h4>Link Cards</h4>
 
 <pre><code>/* link cards in 2013-16: a white box with a grey edge, and the address in plain grey letters */
 #workskin .fbc13 .link-card { margin: 0 0.6em 0.6em 0.6em; border: 1px solid #d3d6db; background: #ffffff; }

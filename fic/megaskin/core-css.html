@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 3: The Core CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=3f42268a" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=037fd06d" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -86,7 +86,7 @@
       <li><a href="#s3-14-1">3.14.1 Dots That Move</a></li>
     </ul>
   </li>
-  <li><a href="#s3-15">3.15 Voice Notes</a></li>
+  <li><a href="#s3-15">3.15 Voice Messages</a></li>
   <li><a href="#s3-16">3.16 Faces</a></li>
   <li><a href="#s3-17">3.17 Chat Wallpapers</a></li>
   <li><a href="#s3-18">3.18 The Row of Buttons Under a Post</a></li>
@@ -218,7 +218,7 @@
 <details>
 <summary>How it works: why every colour is written out in full</summary>
 
-<p>AO3 also doesn't allow CSS variables or <code>@import</code>, so every colour is written out in full wherever it's used. The exception is the ten colours for pictures and names, which every app shares - they're all together in the core, so there's only one place to change them (see <a href="core-css.html#s3-22">The Ten Colours</a>).</p>
+<p>AO3 doesn't allow CSS variables or <code>@import</code>, so every colour is written out in full wherever it's used. The exception is the ten colours for pictures and names, which every app shares - they're all together in the core, so there's only one place to change them (see <a href="core-css.html#s3-22">The Ten Colours</a>).</p>
 
 </details>
 
@@ -262,6 +262,7 @@
   <li><code>margin: 1.2em auto</code> leaves a gap above and below, and <code>auto</code> centres it on the page.</li>
   <li>The font is the plain sans-serif that phones use, rather than whatever the reader has AO3 set to.</li>
   <li>The second rule takes away the gaps AO3 puts around every paragraph, and the indent some site skins add to the first line. Every message is a <code>&lt;p&gt;</code>, so without it the chats would be full of holes.</li>
+  <li><code>overflow: hidden</code> clips anything that pokes past the rounded corners, <code>box-sizing</code> makes the width include the padding, and the rest reset AO3's own text settings.</li>
 </ul>
 
 </details>
@@ -532,7 +533,7 @@
 
 <ul>
   <li><code>:has(&gt;img)</code> only picks a box with a picture straight inside it, so the button never sits over a real video.</li>
-  <li><code>::after</code> adds the button without any extra code in the chapter. <code>position: absolute</code> with <code>top</code> and <code>left</code> at <code>50%</code>, and margins of minus half its size, puts it right in the middle of the picture.</li>
+  <li><code>::after</code> adds the button without any extra code in your HTML. <code>position: absolute</code> with <code>top</code> and <code>left</code> at <code>50%</code>, and margins of minus half its size, puts it right in the middle of the picture.</li>
   <li>The circle is a see-through black (<code>rgba(0,0,0,0.6)</code>) with <code>border-radius: 50%</code>, and the white triangle is a picture laid on top with <code>background-image</code>.</li>
 </ul>
 
@@ -1134,7 +1135,7 @@
 <p>With <code>animated</code> on the line, the three still dots are hidden and a moving picture (a GIF) of grey dots shows in their place. On iMessage's and X DMs' blue <code>out</code> bubbles, and Instagram's purple one, it's white dots instead. Instagram's bubbles are a little smaller, so its dots are too.</p>
 
 <details>
-<summary>How it works: Discord's line under the chat box</summary>
+<summary>How it works: Discord's line under the message bar</summary>
 
 <pre><code>#workskin .dc .dc-typing.animated::after { display: none; }
 
@@ -1167,7 +1168,7 @@
 
 </details>
 
-<h3 id="s3-15">3.15 Voice Notes</h3>
+<h3 id="s3-15">3.15 Voice Messages</h3>
 
 <pre><code>#workskin .voice .wave {
   width: 90px;
@@ -1837,7 +1838,7 @@
 
 <h3 id="s3-23">3.23 Parts Borrowed from Another App</h3>
 
-<p>Change the app on a chat's top line (<code>imsg</code>, <code>wa</code>, <code>igdm</code>, <code>twdm</code>, <code>dc</code>) and the whole chat changes app. The same goes for posts (<code>tw</code>, <code>twc12</code>, <code>twc16</code>, <code>ig</code>, <code>tb</code>). Not every app has every part, though: WhatsApp has a "Forwarded" line and iMessage doesn't, iMessage has a back arrow in the header and Twitter/X DMs don't. These rules give a plain look to a part in the apps that don't have their own, so nothing breaks when you swap.</p>
+<p>Change the app on a chat's container (<code>imsg</code>, <code>wa</code>, <code>igdm</code>, <code>twdm</code>, <code>dc</code>) and the whole chat changes app. The same goes for posts (<code>tw</code>, <code>twc12</code>, <code>twc16</code>, <code>ig</code>, <code>tb</code>). Not every app has every part, though: WhatsApp has a "Forwarded" line and iMessage doesn't, iMessage has a back arrow in the header and Twitter/X DMs don't. These rules give a plain look to a part in the apps that don't have their own, so nothing breaks when you swap.</p>
 
 <p>Here's one of them, the "Edited" line in the apps that have no look of their own for it:</p>
 

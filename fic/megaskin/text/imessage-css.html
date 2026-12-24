@@ -2,13 +2,13 @@
 
 <!-- contents -->
 
-<p>This chapter goes through the CSS for the iMessage chats in the last chapter. It's the simplest of the modules, so it's a good one to learn from: every other module is built the same way, just with more parts.</p>
+<p>This chapter goes through the CSS for the iMessage chats in the <a href="imessage.html">iMessage</a> chapter. It's the simplest of the modules, so it's a good one to learn from: every other module is built the same way, just with more parts.</p>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
 <h3>Getting the CSS</h3>
 
-<p>The iMessage CSS is here: <a href="css/imessage.css">jockles.com/fic/megaskin/css/imessage.css</a>. It needs the core CSS too, so paste the <a href="core-css.html">core</a> into your work skin first and this underneath it.</p>
+<p>The iMessage CSS is here: <a href="css/imessage.css">jockles.com/fic/megaskin/css/imessage.css</a>. It needs the core CSS too, so paste the core into your work skin first (see <a href="core-css.html#heading">Getting the CSS</a> in The Core CSS) and this underneath it.</p>
 
 <h3>How the Module is Laid Out</h3>
 
@@ -132,7 +132,7 @@
 <ul>
   <li><code>display: flex</code> lines the + button and the box up in a row, and <code>align-items: center</code> centres them against each other.</li>
   <li><code>flex: none</code> keeps the + button the same size, and <code>flex: 1</code> lets the box take up all the room that's left.</li>
-  <li>The microphone is pinned inside the right end of the box, the same way as a tapback. <code>top: 50%</code> with <code>translateY(-50%)</code> is the usual way to centre something from top to bottom: move its top edge halfway down, then move it back up by half its own height.</li>
+  <li>The microphone is pinned inside the right end of the box, the same way as a tapback (see <a href="#heading">Tapbacks</a>, below). <code>top: 50%</code> with <code>translateY(-50%)</code> is the usual way to centre something from top to bottom: move its top edge halfway down, then move it back up by half its own height.</li>
   <li>The extra padding on the right of the box (<code>2.4em</code>) leaves room for the microphone, so the word never runs under it.</li>
 </ul>
 

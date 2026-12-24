@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 27: Facebook CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=3f42268a" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=037fd06d" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -50,7 +50,7 @@
       <div class="fic">
         <h3 class="chapter-title">Chapter 27: Facebook CSS</h3>
         <div id="workskin">
-<p>This chapter goes through the CSS for the Facebook posts in the last chapter.</p>
+<p>This chapter goes through the CSS for the Facebook posts in the <a href="facebook.html">Facebook</a> chapter.</p>
 
 <h3 id="contents">Chapter Contents</h3>
 
@@ -136,7 +136,7 @@
 #workskin .fb .photo .img-desc { background: #e4e6eb; color: #65676b; }
 #workskin .fb .photos .photo { background: #e4e6eb; }</code></pre>
 
-<p>Photo tiles, galleries, videos and link cards are laid out in the core, under Media in Feeds (see <a href="core-css.html#s3-12">Media in Feeds</a>), the same way as Reddit's. Facebook only adds its grey behind a described photo and behind each tile, with grey words.</p>
+<p>Photo tiles, galleries, videos and link cards are laid out in the core (see <a href="core-css.html#s3-12">Media in Feeds</a>). Facebook only adds its grey behind a described photo and behind each tile, with grey words.</p>
 
 <h4 id="s27-3-3">27.3.3 The Carousel</h4>
 
@@ -437,7 +437,7 @@
 
 <p>A message with a reaction gets a bit more room under it, and the reaction hangs just below its bottom corner in a small white circle with a shadow: the bottom right of a message the POV character got, and the bottom left of one they sent.</p>
 
-<pre><code>/* a call, in a grey card on the caller's side. It's the same call box as WhatsApp and Discord, one part per line:
+<pre><code>/* a call, in a grey card on the caller's side. It's the core's call box, one part per line:
    &lt;div class="msg in"&gt;&lt;div class="call missed"&gt; &lt;p class="ic ic-video"&gt;&amp;#127909;&lt;/p&gt; &lt;p&gt;&lt;b&gt;Missed video call&lt;/b&gt;&lt;/p&gt; &lt;p class="length"&gt;11:02 PM&lt;/p&gt; &lt;p class="call-back"&gt;Call back&lt;/p&gt; &lt;/div&gt;&lt;/div&gt;
    ic-phone (&amp;#128222;) for an audio call. missed turns the circle red. length is the grey line: the time, or how long ("10 secs").
    call-back is optional. The card is grey on both sides, even for the point of view character's own calls. */
@@ -584,7 +584,7 @@
 #workskin .fbm.theme-dark .msg &gt; .reacts { background: #303030; box-shadow: none; color: #e4e6eb; }
 #workskin .fbm.theme-dark .avatar.online::after { border-color: #000000; }</code></pre>
 
-<p>With <code>theme-dark</code>, a post or the feed goes dark grey with light text, and a Messenger chat goes black. The greys get lighter, the blue gets brighter, and the lines and boxes get darker to match. Each rule is there twice, once for a post on its own and once for a post in a dark feed, which is why the posts in a feed don't need <code>theme-dark</code> of their own.</p>
+<p>With <code>theme-dark</code>, a post or the feed goes dark grey with light text, and a Messenger chat goes black. The greys get lighter, the blue gets brighter, and the lines and boxes get darker to match. Each rule is there twice, once for a post on its own and once for a post in a dark feed: <code>.fb.theme-dark</code> is a dark post, and <code>.fb-feed.theme-dark .fb</code> is any post in a dark feed. That's why the posts in a feed don't need <code>theme-dark</code> of their own.</p>
 
 <h3 id="s27-9">27.9 Icons</h3>
 
