@@ -1412,7 +1412,7 @@
     close();
     if (body.length) L = L.concat(['  <div class="mob-body">'], ind(body, 2).map(function (l) { return l.trim() ? l : ""; }), ["  </div>"]);
     if (barOn(b)) L.push('  <p class="footer"><span class="plus">+</span><span class="hide"> </span>' + (barTyped(b) ? '<span class="msgbar typed">' + fmt(b.barText) + (b.cursor ? CURSOR : "") + "</span>" : '<span class="msgbar">' +
-      "Message " + (grp ? t(b.title) || "Group" : dm ? "@" + (t(b.title) || (dcWith(b) ? dcPlain(dcWith(b)) : "Someone")) : "#" + (t(b.title) || "general")) + "</span>") +
+      "Message " + (grp ? dcBarName(b) || "Group" : dm ? "@" + (dcBarName(b) || (dcWith(b) ? dcPlain(dcWith(b)) : "Someone")) : "#" + (dcBarName(b) || "general")) + "</span>") +
       // once there are words, the voice button gives way to the send button, last in the footer
       (b.dcFootBtns ? '<span class="btns"><span class="ic ic-gift">&#127873;</span><span class="ic ic-emoji">&#9786;</span>' + (barTyped(b) ? "" : '<span class="ic ic-voice">&#127908;</span>') + "</span>" : "") + (barTyped(b) ? sendBtn() : "") + "</p>");
     var ty = (b.typers || []).map(char).filter(Boolean);
@@ -2567,6 +2567,8 @@
   // a message with a photo, a video or a map is a gallery: no words, and no tail
   function grGallery(m) { return !!(m.photos.length || m.vidMode === "real" && t(m.dcVideoSrc)); }
   // the tail goes on the last message in a row: one with a time under it, or before someone else's
+  // the name in Discord's "Message #..." bar: the title's plain words, without the marks of a fake link or translation typed in it
+  function dcBarName(b) { var v = t(b.title); return /<<|\[\[|\{\{/.test(v) ? esc(plain(v)) : v; }
   function grTail(b, mi) {
     var m = b.msgs[mi], n = b.msgs[mi + 1];
     if (m.grTail) return m.grTail === "1";
@@ -4953,6 +4955,13 @@
       h.push("</div>");
     }
     h.push(field(P + ".title", "", { ph: "A title, in big letters at the top (optional)" }));
+    // an ask reads above its answer on the screen, so its boxes sit above the first post's words (which are the answer)
+    var askBoxes = m.asks.map(function (q, k) {
+      var X = P + ".asks." + k, qc = char(q.who);
+      return '<div class="fb-acct"><div class="fb-row">' + field(X + ".who", "", { type: "select", re: true, options: castOptions() }) +
+        field(X + ".verb", "", { type: "select", options: [["asked", "asked"], ["answered", "answered"]] }) + btn("tba-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
+        (isProfile(qc) ? accField(X + ".acc", qc, "tb") : "") + field(X + ".text", "", { type: "area", rows: 2, ph: "What they asked, one paragraph per line" }) + "</div>";
+    }).join(""), ans = m.asks.length > 0;
     // the original post, then each reblog: a name, what they wrote, and their pictures or video
     m.tbChain.forEach(function (e, k) {
       var X = P + ".tbChain." + k;
@@ -4960,8 +4969,8 @@
       if (e.fold) { h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn("tbe-fold:" + bi + ":" + mi + ":" + k, false, k === 0 ? "Original post" : "Reblog", gist(e.who, e.text)) + btn("tbr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div></div>"); return; }
       h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn("tbe-fold:" + bi + ":" + mi + ":" + k, true, k === 0 ? "Original post" : "Reblog") + "</div>" +
         '<div class="fb-row">' + field(X + ".who", "", { type: "select", re: true, options: castOptions() }) + btn("tbr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
-        (m.open && !old ? tbBlogFields(X, e, "5h ago", true) : "") +
-        field(X + ".text", "", { type: "area", rows: 2, ph: k === 0 ? "The first post, one paragraph per line. A line saying [photos] is where the pictures go" : "What they added. Move a [picture 1] line to where that picture goes" }) +
+        (m.open && !old ? tbBlogFields(X, e, "5h ago", true) : "") + (k === 0 ? askBoxes : "") +
+        field(X + ".text", k === 0 && ans ? "Answer" : "", { type: "area", rows: 2, ph: k === 0 && ans ? "The answer, one paragraph per line. A line saying [photos] is where the pictures go" : k === 0 ? "The first post, one paragraph per line. A line saying [photos] is where the pictures go" : "What they added. Move a [picture 1] line to where that picture goes" }) +
         tbEntryPics(X, bi, mi, k, e) + "</div>");
     });
     // the last one: the blog whose name is at the top of the post
@@ -4971,8 +4980,8 @@
     if (quietBox && chain) { /* reblogged without commentary: no entry of their own */ }
     else if (m.ownFold) h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn(lastAct, false, lastName, gist(m.from, m.text)) + (chain ? btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") : "") + "</div></div>");
     else h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn(lastAct, true, lastName) + (chain ? btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") : "") + "</div>" +
-      (quietBox ? "" : '<div class="fb-row">' + field(P + ".from", "", { aria: "Who it's from", type: "select", re: true, options: castOptions() }) + "</div>" + (isProfile(c) ? accField(P + ".acc", c, "tb") : "")) +
-      field(P + ".text", "", { type: "area", rows: 2, ph: chain ? "What they added (leave it empty for a reblog with no comment)" : "What they posted, one paragraph per line. A line saying [photos] is where the pictures go" }) +
+      (quietBox ? "" : '<div class="fb-row">' + field(P + ".from", "", { aria: "Who it's from", type: "select", re: true, options: castOptions() }) + "</div>" + (isProfile(c) ? accField(P + ".acc", c, "tb") : "")) + (chain ? "" : askBoxes) +
+      field(P + ".text", ans && !chain ? "Answer" : "", { type: "area", rows: 2, ph: ans && !chain ? "The answer, one paragraph per line. A line saying [photos] is where the pictures go" : chain ? "What they added (leave it empty for a reblog with no comment)" : "What they posted, one paragraph per line. A line saying [photos] is where the pictures go" }) +
       pictureRows(P, bi, mi, m, 10, true) + tbVidBtn(m, bi + ":" + mi, !chain) + tbVidFields(P, m, bi + ":" + mi) +
       (m.photos.length > 1 && m.vidMode !== "still" ? field(P + ".rows", "Pictures per row", { ph: "1 3w 2w (one, then three, then two: w wide, t tall)" }) : "") +
       (m.photos.length ? field(P + ".tbLead", "Hidden line before the pictures", { ph: "Gifset: 6 gifs" }) : "") + (old ? "" : tbLinkFields(P, m)) + "</div>");
@@ -4982,12 +4991,7 @@
       h.push('<div class="fb-extras">');
       {
         h.push('<h4 class="fb-h">Asks</h4>');
-        m.asks.forEach(function (q, k) {
-          var X = P + ".asks." + k, qc = char(q.who);
-          h.push('<div class="fb-acct"><div class="fb-row">' + field(X + ".who", "", { type: "select", re: true, options: castOptions() }) +
-            field(X + ".verb", "", { type: "select", options: [["asked", "asked"], ["answered", "answered"]] }) + btn("tba-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
-            (isProfile(qc) ? accField(X + ".acc", qc, "tb") : "") + field(X + ".text", "", { type: "area", rows: 2, ph: "What they said" }) + "</div>");
-        });
+        if (ans) h.push('<p class="hint">The ask\'s boxes are above the answer, in the original post.</p>');
         h.push(old && m.tbChain.length ? '<p class="fb-note">Old style asks couldn\'t be reblogged, so a reblog can\'t have one.</p>' : btn("tba-add:" + bi + ":" + mi, "+ Ask"));
         h.push('<h4 class="fb-h">Quote or chat post</h4>' + field(P + ".quote", "", { ph: "A quote, in big letters" }) + field(P + ".source", "", { ph: "Who said it" }) +
           field(P + ".chat", "", { type: "area", rows: 2, ph: "A chat post, one line each:\nShane: why are you awake" }));
