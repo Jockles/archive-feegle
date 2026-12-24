@@ -2,9 +2,9 @@
 MEGASKIN: a social media work skin for AO3, by Jockles
 Tutorial on AO3: https://archiveofourown.org/works/95456766
 Tutorial on jockles.com: https://jockles.com/fic/megaskin/
-CORE: needed by every app
-MODULE: one for each app, from its (start) line to its (end) line
-Your own profiles: at the very end
+The CORE part is needed by every app
+Each app has its own MODULE part, from its (start) line to its (end) line
+Your own profiles go at the very end
 ========================================================== */
 /* >>>>>>>>>> CORE (start) >>>>>>>>>> */
 /* ---------- CORE 1: needed by every app ---------- */
