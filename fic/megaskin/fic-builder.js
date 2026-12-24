@@ -64,7 +64,7 @@
   function kindName(b) {
     var n = KINDS[b.type] || b.type, e = b.era || "", f = b.fbLook || "", l = b.look || "";
     var tw = { tw2012: "2012", tw2016: "2016", tw2020: "2020" }[e], ig = { igc12: "2012", igc16: "2016" }[e], fb = { fbc13: "2013", fbc17: "2017" }[f];
-    if (tw && /^Twitter\/X /.test(n)) return "Classic (" + tw + ") Twitter " + n.slice(10);
+    if (tw && /^Twitter\/X /.test(n)) return (tw === "2020" ? "" : "Classic ") + (tw === "2020" ? "Twitter (2020) " : "(" + tw + ") Twitter ") + n.slice(10); // the blue bird look is in the normal module, so it isn't "Classic"
     if (ig && /^Instagram /.test(n)) return "Classic (" + ig + ") " + n;
     if (fb && /^Facebook /.test(n)) return "Classic (" + fb + ") " + n;
     if (b.type === "mail") return l === "gm" ? "Gmail" : /^hm/.test(l) ? "Hotmail" : /^ym/.test(l) ? "Yahoo Mail" : /^ol/.test(l) ? "Outlook" : n;
@@ -4243,7 +4243,7 @@
   function povAcc(b) { var me = char(b.pov); return me && POV_APP[b.type] ? accOf(me, MP.slugify(b.povAcc || ""), POV_APP[b.type]) : null; }
   function povAccField(b, P) {
     var me = char(b.pov), app = POV_APP[b.type];
-    if (!app || !isProfile(me)) return "";
+    if (!app || !isProfile(me) || b.era === "tw2012") return ""; // Classic (2012) Twitter's header has an icon, not their picture
     var o = me.prof.accounts.filter(function (a) { return a.app === app && MP.slugify(a.acc); }).map(function (a) { var n = MP.slugify(a.acc); return [n, (t(a.name) || t(a.handle) || "acc-" + n) + " (acc-" + n + ")"]; });
     if (b.povAcc && !o.some(function (x) { return x[0] === b.povAcc; })) o.push([b.povAcc, "acc-" + b.povAcc]);
     return o.length ? field1(P + ".povAcc", "Which of their accounts", { type: "select", re: true, options: [["", nameOf(me) + " (main profile)"]].concat(o) }) : "";
@@ -4330,8 +4330,12 @@
       if (c.kind !== "oneoff" || !t(c.name) || (S.noOffer || []).indexOf(c.id) >= 0) return;
       var key = t(c.name).toLowerCase(), pr = profs.filter(function (x) { return profNames(x).indexOf(key) >= 0; })[0];
       if (!pr) return;
-      var pp = pr.prof || {}, side = (pp.accounts || []).concat(pp.alts || []).some(function (x) { return t(x.name).toLowerCase() === key; }) && nameOf(pr).toLowerCase() !== key;
-      h.push('<p class="hint fb-offer"><b>' + esc(nameOf(c)) + "</b> has the same name as your profile <b>" + esc(nameOf(pr)) + "</b>" + (side ? " (an alt or extra account: pick it under 'Talking as' afterwards)" : "") + ". " +
+      var pp = pr.prof || {}, sides = (pp.accounts || []).concat(pp.alts || []), side = nameOf(pr).toLowerCase() !== key && sides.filter(function (x) { return t(x.name).toLowerCase() === key; })[0];
+      // a stranger with a handle of their own that isn't one of the profile's is someone else who happens to share the name
+      var own = [c.handle, c.ighandle, c.tbhandle].map(function (x) { return noAt(t(x)).toLowerCase(); }).filter(Boolean);
+      var theirs = [pp.handle].concat(Object.keys(pp.apps || {}).map(function (k) { return pp.apps[k] && pp.apps[k].handle; }), sides.map(function (x) { return x.handle; })).map(function (x) { return noAt(t(x)).toLowerCase(); }).filter(Boolean);
+      if (own.length && !own.some(function (x) { return theirs.indexOf(x) >= 0; })) return;
+      h.push('<p class="hint fb-offer"><b>' + esc(nameOf(c)) + "</b> has the same name as " + (side ? "<b>" + esc(nameOf(pr)) + "</b>'s " + (side.acc !== undefined ? "extra account" : "alt") + ' "' + esc(t(side.name)) + '" (pick it under "Talking as" afterwards)' : "your profile <b>" + esc(nameOf(pr)) + "</b>") + ". " +
         btn("cast-merge:" + i + ":" + S.cast.indexOf(pr), "Use the profile") + " " + btn("cast-keep:" + i, "Keep them separate") + "</p>");
     });
     return h.join("");
@@ -9629,12 +9633,28 @@
     fresh.forEach(function (id) { if (char(id) && pasteFresh.indexOf(id) < 0) pasteFresh.push(id); });
     return b;
   }
-  function readChat(els, own) {
+  // A chat that can't be read gets one more try with its fake links turned back into what was typed, << >>:
+  // a box that takes plain words (a title, a count, a description) can then hold one. Links that are part of how a
+  // piece is built stay as they are: a link card's title, a "Replying to" line, a name, an address on its own line, and #tags and @names.
+  var FAKE_TXT = 0;
+  function fakeToText(f) {
+    var par = f.parentNode, only = par && par.childNodes.length === 1;
+    // first the careful way; then a link alone on its line too; last every link there is (a read only counts when it writes the same HTML back)
+    if (f.children.length || FAKE_TXT < 3 && (/^[#@]/.test(f.textContent) || f.closest("p.reply, p.who")) || FAKE_TXT < 2 && only && is(par, "p")) return;
+    f.replaceWith(document.createTextNode(shorts() ? "<<" + f.textContent + ">>" : '<span class="fake-link">' + f.textContent + "</span>"));
+  }
+  function readChat(els) {
+    FAKE_TXT = 0;
+    var b = readChat0(els);
+    if (!b && els.some(function (e) { return e.querySelector("span.fake-link"); })) { try { while (!b && FAKE_TXT < 3) { FAKE_TXT++; b = readChat0(els); } } finally { FAKE_TXT = 0; } }
+    return b;
+  }
+  function readChat0(els, own) {
     ownLooks = !!own; ownOld = own === 2;
     // old style Tumblr had no checkmarks: any on an old post are left out
     els.forEach(function (e) { if (e.matches(".tb.post.old")) e.querySelectorAll(".tb-checks").forEach(function (x) { x.remove(); }); });
     var keep = JSON.stringify(S.cast), html = els.map(function (e) { return e.outerHTML; }).join("\n"), given = els;
-    els = els.map(function (e) { var c = e.cloneNode(true); c.querySelectorAll("a.tl").forEach(tlToText); return c; });
+    els = els.map(function (e) { var c = e.cloneNode(true); c.querySelectorAll("a.tl").forEach(tlToText); if (FAKE_TXT) c.querySelectorAll("span.fake-link").forEach(fakeToText); return c; });
     fresh = []; looked = [];
     try {
       // everyone with a profile class comes first, so a name typed in a hidden label can be matched to them
@@ -9696,7 +9716,7 @@
       if (canon(tickless(b, blockHTML(b), noFrom)) === want) { b = sameOneOffs(b, want, noFrom); ownLooks = ownOld = false; READ_AS.push({ b: b, want: want, noFrom: noFrom, html: given.map(function (e) { return e.outerHTML; }).join("\n") }); return b; }
     } catch (e) { /* not one we can read */ }
     S.cast = JSON.parse(keep);
-    return own === 2 ? (ownLooks = ownOld = false, null) : readChat(given, (own || 0) + 1);
+    return own === 2 ? (ownLooks = ownOld = false, null) : readChat0(given, (own || 0) + 1);
   }
   // a chat made before the skin's class names changed: the same chat with each old name swapped for its new one
   // (from class-names.js), or null if it has none of the old names
