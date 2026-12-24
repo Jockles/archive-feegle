@@ -1675,6 +1675,8 @@
 #workskin .tw .text{display:block;font-size:1.02em;margin:0.2em 0 0.4em 0}
 /* #hashtags, @mentions, links */
 #workskin .tw .fake-link{color:#1d9bf0}
+/* a real link looks the same as a fake one: coloured, not underlined */
+#workskin .tw a:not(.tl),#workskin .tw-reply a:not(.tl){text-decoration:none}
 #workskin .tw .stats,#workskin .tw-reply .stats{display:flex;align-items:center;margin:0.5em 0 0 0;padding:0.55em 0.2em 0 0.2em;border-top:1px solid #eff3f4;color:#536471;font-size:0.85em}
 /* a reply's row is smaller, with no line above it */
 #workskin .tw-reply .stats{margin-top:0.3em;padding:0;border-top:0;font-size:0.8em}
@@ -1704,7 +1706,7 @@
 #workskin .tw-reply .tw-handle{color:#536471;font-weight:normal}
 #workskin .tw-reply .fake-link{color:#1d9bf0}
 /* Community Note / "Readers added context" */
-#workskin .tw .tw-note{display:block;border:1px solid #cfd9de;border-radius:10px;padding:0.5em 0.8em;margin-top:0.5em;font-size:0.85em;background:#f7f9f9}
+#workskin .tw .tw-note,#workskin .tw-reply .tw-note{display:block;border:1px solid #cfd9de;border-radius:10px;padding:0.5em 0.8em;margin-top:0.5em;font-size:0.85em;background:#f7f9f9}
 /* full timestamp line above the counts: <p class="tw-date">8:23 AM · 11 May 23</p> */
 #workskin .tw .tw-date,#workskin .tw-reply .tw-date{display:block;color:#536471;font-size:0.82em;margin:0.3em 0}
 /* small grey line, e.g. "Promoted" or "Only people in the Circle can see this Tweet." */
@@ -1963,7 +1965,7 @@
 #workskin .tw.theme-dark .tw-handle,#workskin .tw.theme-dark .tw-account-label,#workskin .tw.theme-dark .label,#workskin .tw.theme-dark .time,#workskin .tw.theme-dark .reply{color:#71767b}
 #workskin .tw.theme-dark .stats,#workskin .tw-reply.theme-dark .stats{color:#71767b;border-top-color:#2f3336}
 #workskin .tw.theme-dark .quote{border-color:#2f3336}
-#workskin .tw.theme-dark .tw-note{background:#16181c;border-color:#2f3336}
+#workskin .tw.theme-dark .tw-note,#workskin .tw-reply.theme-dark .tw-note{background:#16181c;border-color:#2f3336}
 #workskin .tw.theme-dark .tw-date,#workskin .tw.theme-dark .tw-label,#workskin .tw.theme-dark .pollinfo{color:#71767b}
 #workskin .tw.theme-dark .tw-warn{background:#16181c;border-color:#2f3336}
 #workskin .tw.theme-dark .opt.results{color:#e7e9ea}
