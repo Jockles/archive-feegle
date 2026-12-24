@@ -101,7 +101,7 @@
 
 <h3 id="s33-3">33.3 Taking the Icons Out</h3>
 
-<p>To go back to the typed symbols for a whole app, delete its Icons section: everything from its Icons heading (like <code>---------- Tumblr: Icons ----------</code>) to the end of the module. Pictures that more than one app uses are set once in the core instead, so take that app's lines out of those rules too, or the picture will still show behind the symbol (see <a href="core-css.html#s3-26">Icon Pictures</a>).</p>
+<p>To go back to the typed symbols for a whole app, delete its Icons section: everything from its Icons heading (like <code>---------- Tumblr: Icons ----------</code>) to the end of the module. Pictures that more than one app uses are set once in the core instead, so take that app's lines out of those rules too, or the picture will still show behind the symbol (see <a href="core-css.html#s3-26">Icon Pictures</a>). Facebook's icons are in Core 1.3, and a few looks (Classic Instagram, Old Style Tumblr Posts, Outlook and Discord) keep theirs in their main rules, with no Icons heading.</p>
 
 <details>
 <summary>Options: taking out just one icon</summary>
@@ -114,7 +114,7 @@
 
 <p>Take the icons out and each one goes back to the symbol typed inside it.</p>
 
-<p>The Tumblr checkmarks in a profile aren't part of this - they always use their own pictures. Discord's icons are set in its main rules rather than an Icons section, so they stay when you take the others out, but they still have their symbols for readers with creator's style off.</p>
+<p>Tumblr's checkmarks are the one part that changes with how you added them. In a <code>tb-checks</code> span they go back to blue &#10003;s, the ones set in a profile keep their pictures, and the older <code>tb-check</code> spans were always drawn with CSS, so they stay as they are. Discord's icons are set in its main rules rather than an Icons section, so they stay when you take the others out, but they still have their symbols for readers with creator's style off.</p>
 
 <details>
 <summary>How it works: the symbol behind every icon</summary>
@@ -136,8 +136,6 @@
   <li><strong>Reddit:</strong> votes are &#8679; and &#8681;, comments are &#128172;, crossposts &#8644;, share &#8618;, reply &#8617; and awards &#127941;. The top bar has &#10005; on a thread or &#8592; on a feed, with &#128269;, &#9881; and &#8942;, the jump button has &#8964;, and the Join button has +.</li>
 </ul>
 
-<p>The Tumblr checkmarks you add with <code>tb-check</code> spans, one per checkmark, are always drawn with CSS.</p>
-
 </details>
 
 <h3 id="s33-5">33.5 With the Work Skin Off</h3>
@@ -156,7 +154,7 @@
 
 <h3 id="s33-6">33.6 The CSS</h3>
 
-<p>Each app module ends with its own Icons section, after the dark theme. It starts with this, which turns each <code>ic</code> span into a square the size of the text around it:</p>
+<p>Most app modules end with their own Icons section, after the dark theme. It starts with this, which turns each <code>ic</code> span into a square the size of the text around it:</p>
 
 <pre><code>#workskin .tb .ic {
   display: inline-block;

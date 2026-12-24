@@ -61,7 +61,7 @@
 <details>
 <summary>How it works: how the skin tells a post is old-style</summary>
 
-<p>Each line of the list is one way to spot an old-style post. <code>:has()</code> means "a post that has this inside it", so the first line is a post whose <code>text</code> starts with a name line, the second one that starts with a title, and the next three a post with a via line or a notes line. The last line, <code>.tb.old</code>, is a post with <code>old</code> added, which is why <code>old</code> always works, even on a post with none of the others.</p>
+<p>Each line of the list is one way to spot an old-style post. <code>:has()</code> means "a post that has this inside it", so the first line is a post whose <code>text</code> starts with a name line, the second one that starts with a title, and the next three a post with a via line or a notes line. The last line, <code>.tb.old</code>, is a post with <code>old</code> added, which is why <code>old</code> always works, even on a post with none of the others. The other lines are a safety net for a post where it was forgotten, so always add <code>old</code>.</p>
 
 </details>
 
@@ -139,4 +139,4 @@
 
 <h3>Taking Parts Out</h3>
 
-<p>Each option starts with an <code>OPTION</code> comment line. If you don't use <code>side</code>, <code>buttons-top</code> or <code>date-top</code>, you can delete its rules, from its comment line down to the next comment.</p>
+<p>Each option starts with an <code>OPTION</code> comment line. If you don't use <code>side</code>, <code>buttons-top</code> or <code>date-top</code>, you can delete its rules, from its comment line down to the next comment. The <code>side</code> block's comment says it too: "Not using side? Delete this whole block." If you only use <code>side</code>, keep everything: the inside picture's CSS is the normal Tumblr top line from Core 1.2.</p>
