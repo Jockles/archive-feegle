@@ -7,8 +7,8 @@
   <title>Megaskin, Chapter 3: The Core CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=4e3d9423" id="creator-style">
-  <link rel="stylesheet" href="css/example-profiles.css?v=a2c5dbfa" id="creator-style-profiles">
+  <link rel="stylesheet" href="megaskin.css?v=bdea228e" id="creator-style">
+  <link rel="stylesheet" href="css/example-profiles.css?v=055cc157" id="creator-style-profiles">
 </head>
 <body>
 <header>
@@ -1447,6 +1447,23 @@
 #workskin .mob a:not(.tl) { cursor: pointer; }</code></pre>
 
 <p>A <code>fake-link</code> and a real link get the same underline and the same pointing-hand cursor, so readers can't tell them apart. <code>a:not(.tl)</code> means "any link that isn't a translation", because translations are links too and need to look different. The colours are in each module, under its <em>Links</em> heading.</p>
+
+<details>
+<summary>How it works: links in posts</summary>
+
+<pre><code>#workskin .tw .fake-link,
+#workskin .tw-reply .fake-link,
+#workskin .twc12 .fake-link,
+#workskin .twc16 .fake-link,
+#workskin .ig .fake-link { text-decoration: none; cursor: auto; }
+
+#workskin .twc12 a:not(.tl),
+#workskin .twc16 a:not(.tl),
+#workskin .ig a:not(.tl) { text-decoration: none; }</code></pre>
+
+<p>In Twitter and Instagram posts, written-out links and hashtags are only coloured, not underlined, so these take the underline back off. Real links lose it too, so they still look the same as fake ones. Tumblr underlines its links, so it isn't on the list.</p>
+
+</details>
 
 <h3 id="s3-20">3.20 Hover and Tap Translations</h3>
 
