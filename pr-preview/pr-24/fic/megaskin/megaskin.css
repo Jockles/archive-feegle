@@ -3262,6 +3262,11 @@
 #workskin .mob.gm.window{width:380px;min-width:75%;max-width:100%}
 /* ---------- Gmail: Scrolling ---------- */
 #workskin .gm{max-height:700px;overflow-y:auto;overflow-x:hidden}
+/* the top bar and the Reply / Reply all / Forward row stay put while the emails scroll between them */
+#workskin .gm .mob-header{position:sticky;top:0;z-index:2;background:#f2ecf6}
+#workskin .gm .gm-footer{position:sticky;bottom:-0.4em;z-index:2;margin-bottom:-0.4em;padding-bottom:0.9em;background:#f2ecf6}
+#workskin .gm.theme-dark .mob-header,#workskin .gm.theme-dark .gm-footer{background:#201f27}
+#workskin .gm.no-scroll .mob-header,#workskin .gm.no-scroll .gm-footer{position:static}
 #workskin .gm::-webkit-scrollbar{width:6px}
 #workskin .gm::-webkit-scrollbar-thumb{background:rgba(128,128,128,0.5);border-radius:6px}
 /* ---------- Gmail: Dark theme (theme-dark) ---------- */
