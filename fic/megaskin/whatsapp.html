@@ -993,7 +993,7 @@
 
 <h3 id="s7-2">7.2 The Container</h3>
 
-<p>A WhatsApp chat has the same three parts as iMessage - a container, a header and a body. The only difference is the module class, <code>wa</code>, so the container is <code>&lt;div class=&quot;mob wa&quot;&gt;</code> and everything else goes inside it. The top of the chat is the header, the middle is the background with the messages on it, and the bottom can have the message bar and the typing dots.</p>
+<p>A WhatsApp chat has three parts - a container, a header and a body. The module class is <code>wa</code>, so the container is <code>&lt;div class=&quot;mob wa&quot;&gt;</code> and everything else goes inside it. The top of the chat is the header, the middle is the background with the messages on it, and the bottom can have the message bar and the typing dots.</p>
 
 <details>
 <summary>Options: size, scrolling, and light or dark</summary>
@@ -1610,7 +1610,7 @@
   &lt;p class="time"&gt;23:41&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>Same as iMessage, <code>msg in</code> is a white bubble on the left (dark grey in dark mode) and <code>msg out</code> is a green bubble on the right (dark green in dark mode). The first paragraph is the message itself, and <code>time</code> is the little grey time in the bottom right of the bubble. <code>tail</code> is optional - it adds the little pointy corner to the bubble, and it's meant for the first bubble in a run from one person.</p>
+<p><code>msg in</code> is a white bubble on the left (dark grey in dark mode) and <code>msg out</code> is a green bubble on the right (dark green in dark mode). The first paragraph is the message itself, and <code>time</code> is the little grey time in the bottom right of the bubble. <code>tail</code> is optional - it adds the little pointy corner to the bubble, and it's meant for the first bubble in a run from one person.</p>
 
 <details>
 <summary>How it works: each part of a message, piece by piece</summary>
@@ -1635,7 +1635,7 @@
 
 <h4 id="s7-3-2">7.3.2 Date Pills</h4>
 
-<p>The little pill with the date on it (white in light mode, dark grey in dark mode) uses the same <code>mob-sys</code> line as iMessage - in WhatsApp, the work skin turns it into a pill for you:</p>
+<p>The little pill with the date on it (white in light mode, dark grey in dark mode) uses the core's <code>mob-sys</code> line - in WhatsApp, the work skin turns it into a pill for you:</p>
 
 <div class="mob wa pov-shane">
   <div class="mob-body">

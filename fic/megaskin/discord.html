@@ -1719,7 +1719,7 @@
 <details>
 <summary>How it works: the spans in the header</summary>
 
-<p>The plain span after the channel name is the grey description, and the thin line before it is drawn for you. It sits where the other chat apps put "online" or "last seen". The spans with <code>hide</code> hold text that only shows if a reader has the work skin switched off, like the <code>#</code> and the dash, so the header still makes sense without the styling.</p>
+<p>The plain span after the channel name is the grey description, and the thin line before it is drawn for you. It sits where a chat's "online" or "last seen" line would go. The spans with <code>hide</code> hold text that only shows if a reader has the work skin switched off, like the <code>#</code> and the dash, so the header still makes sense without the styling.</p>
 
 </details>
 
@@ -2042,7 +2042,7 @@
   &lt;span class="msgbar"&gt;Message #cottage-rides&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p>It's the same <code>footer</code> line as the other chat apps: <code>plus</code> is the round + button and <code>msgbar</code> is the box you type in.</p>
+<p>It's the core's <code>footer</code> line: <code>plus</code> is the round + button and <code>msgbar</code> is the box you type in.</p>
 
 <details>
 <summary>Options: the gift, emoji and voice buttons</summary>
@@ -2137,7 +2137,7 @@
 <details>
 <summary>How it works: what scrolls</summary>
 
-<p>Only the messages in the <code>mob-body</code> scroll. The channel header and the chat box stay where they are, the same as the other chat apps.</p>
+<p>Only the messages in the <code>mob-body</code> scroll. The channel header and the chat box stay where they are.</p>
 
 </details>
 
@@ -2145,7 +2145,7 @@
 
 <h4 id="s25-3-1">25.3.1 Simple Message</h4>
 
-<p>A Discord message needs four things: a profile picture, a name, a timestamp and the message itself. They all go inside a <code>row</code>, the same as a group chat in the other apps:</p>
+<p>A Discord message needs four things: a profile picture, a name, a timestamp and the message itself. They all go inside a <code>row</code>:</p>
 
 <div class="mob dc">
   <div class="mob-body">
@@ -2187,7 +2187,7 @@
 
 <h4 id="s25-3-3">25.3.3 Message Text</h4>
 
-<p>The message itself goes in <code>msg in</code>. Discord doesn't draw bubbles, so it's just text, but it's built the same as the other apps. To write a message over several lines, give each line its own <code>msg in</code>, with the name again in a <code>hide</code> span for readers without the work skin:</p>
+<p>The message itself goes in <code>msg in</code>. Discord doesn't draw bubbles, so it's just text. To write a message over several lines, give each line its own <code>msg in</code>, with the name again in a <code>hide</code> span for readers without the work skin:</p>
 
 <div class="mob dc">
   <div class="mob-body">
@@ -2606,7 +2606,7 @@
 
 <h4 id="s25-3-10">25.3.10 Dividers</h4>
 
-<p>To show time passing, add a date divider between the rows. It's a <code>mob-sys</code> line, the same as the date lines in the other chat apps:</p>
+<p>To show time passing, add a date divider between the rows. It's the core's <code>mob-sys</code> line:</p>
 
 <div class="mob dc">
   <div class="mob-body">
@@ -2758,7 +2758,7 @@
 
 <h4 id="s25-3-15">25.3.15 Voice Messages</h4>
 
-<p>A voice message is a message with <code>voice</code> on it, holding a <code>play</code> button, an empty <code>wave</code> span and the <code>length</code>. It's the same markup as the other chat apps. The skin draws it as Discord's wide pill, and adds the 1X button and the speaker:</p>
+<p>A voice message is a message with <code>voice</code> on it, holding a <code>play</code> button, an empty <code>wave</code> span and the <code>length</code>. It's the core's voice message. The skin draws it as Discord's wide pill, and adds the 1X button and the speaker:</p>
 
 <div class="mob dc">
   <div class="mob-body">
@@ -3978,7 +3978,7 @@
 
 <h3 id="characters"><span id="s25-5"></span>25.5 Characters</h3>
 
-<p>Each row starts with the round profile picture, an <code>avatar</code> span, and then the <code>who</code> line with the name, the same as a group chat in the other apps. They work the same as every app: a coloured circle, a picture you upload, or a profile (see <a href="core.html#adding-characters">Adding Profiles and One-Off Characters</a>). Profiles are optional, and a busy server is full of people who only post once.</p>
+<p>Each row starts with the round profile picture, an <code>avatar</code> span, and then the <code>who</code> line with the name. The picture can be any of the three kinds: a coloured circle, a picture you upload, or a profile (see <a href="core.html#adding-characters">Adding Profiles and One-Off Characters</a>). Profiles are optional, and a busy server is full of people who only post once.</p>
 
 <h4 id="s25-5-1">25.5.1 A Coloured Circle</h4>
 
@@ -4017,7 +4017,7 @@
 <details>
 <summary>How it works: light and dark name colours</summary>
 
-<p>These are the same ten colours as the picture circles in the other apps, with the names in their own light and dark shades so they're easy to read in either mode.</p>
+<p>These are the core's ten colours, the ones picture circles use, with the names in their own light and dark shades so they're easy to read in either mode.</p>
 
 </details>
 
