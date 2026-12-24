@@ -3115,7 +3115,7 @@
   }
   // a Tumblr poll: the bar is tb-bar, and the vote shows the voter's picture after it (set while a Tumblr post is written or read)
   // (Twitter/X got its 5% bar later: a poll read from older HTML that didn't use it keeps the sizes it had)
-  var pollTb = null, pollNo5 = false;
+  var pollTb = null, pollNo5 = false, pollBarOld = false;
   function pollSize(pct, no5) { return POLL_SIZES.reduce(function (a, b) { return no5 && b === 5 ? a : Math.abs(b - pct) < Math.abs(a - pct) ? b : a; }); }
   function pollResults(opts, pcts, tap, vote, tick) {
     var top = Math.max.apply(null, pcts), won = false;
@@ -3123,7 +3123,7 @@
       var pct = pcts[i], size = pollSize(pct, !pollTb && pollNo5);
       var win = !tap && !won && pct === top; if (win) won = true;
       var on = (tap || tick) && i === vote;
-      if (pollTb) return '<p class="opt results' + (win ? " win" : "") + " p" + size + '"><span class="tb-bar">' + esc(o.text) + '</span><span class="hide"> - </span>' + (on && pollTb.who ? circle("voted", pollTb.who, null) : "") + '<span class="pct">' + pct + "%</span></p>";
+      if (pollTb) return '<p class="opt results' + (win ? " win" : "") + " p" + size + '">' + (pollBarOld ? '<span class="tb-bar">' + esc(o.text) + "</span>" : esc(o.text)) + '<span class="hide"> - </span>' + (on && pollTb.who ? circle("voted", pollTb.who, null) : "") + '<span class="pct">' + pct + "%</span></p>";
       var voted = on ? '<span class="hide"> - voted </span><span class="voted">&#10003;</span>' : "";
       return '<p class="opt results' + (win ? " win" : "") + " p" + size + '"><span class="tw-bar">' + esc(o.text) + voted + '</span><span class="hide"> - </span><span class="pct">' + pct + "%</span></p>";
     });
@@ -3132,7 +3132,7 @@
     if (!m.pollKind) m.pollKind = m.pollTap ? "tap" : pollOpts(m).some(function (o) { return o.pct !== null; }) ? "results" : "open";
     return m.pollKind;
   }
-  function twPoll(m) { pollNo5 = !!m.pollNo5; try { return twPoll0(m); } finally { pollNo5 = false; } }
+  function twPoll(m) { pollNo5 = !!m.pollNo5; pollBarOld = !!m.pollBarOld; try { return twPoll0(m); } finally { pollNo5 = false; pollBarOld = false; } }
   function twPoll0(m) {
     var opts = pollOpts(m);
     if (!opts.length) return [];
@@ -3271,7 +3271,7 @@
     L.push('<p class="top">' + labeled(circle("avatar", c, a), m, false, false) + '<span class="hide"> </span><span class="who">' + (isProfile(c) ? twNameHTML(c, a) : m.nameSpan ? "<span>" + esc(nameOf(c)) + "</span>" : esc(nameOf(c))) +
       (m.verified ? ' <span class="tick ic ic-verified">&#10004;</span>' : "") + '</span> <span class="tw-handle">' + twHandleHTML(c, a) + "</span>" +
       (m.locked && !pd.lock ? ' <span class="lock ic ic-tw-lock">&#128274;</span>' : "") + (t(m.time) ? ' <span class="time">· ' + esc(t(m.time)) + "</span>" : "") +
-      (t(m.fan) && !pd.label ? ' <span class="tw-account-label">' + (fanMask(m) ? '<span class="ic ic-tw-fan">&#127917;</span> ' : "") + esc(t(m.fan)) + "</span>" : "") + (m.noLabel ? "" : profLabel(c, a)) + "</p>");
+      (t(m.fan) && !pd.label ? ' <span class="' + (m.fanOld ? "tw-account-label" : "label") + '">' + (fanMask(m) ? '<span class="ic ic-tw-fan">&#127917;</span> ' : "") + esc(t(m.fan)) + "</span>" : "") + (m.noLabel ? "" : profLabel(c, a)) + "</p>");
     if (t(m.label)) L.push('<p class="tw-label">' + esc(t(m.label)) + "</p>");
     var lk = has(m, "hasLink") && twHasLink(m), tx = twWords(m, lk);
     if (tx) L.push((kind === "reply" ? "<p>" : '<p class="text">') + twText(tx) + "</p>");
@@ -7657,9 +7657,9 @@
     // a padlock or fan line from a profile comes from the profile: only typed ones are the tweet's own
     m.locked = !!top.querySelector(".lock:not([class*=pfp-])");
     var tm = top.querySelector(".time"); m.time = tm ? tm.textContent.replace(/^·\s*/, "") : "";
-    var fan = top.querySelector(".tw-account-label:not([class*=pfp-])");
-    m.noLabel = isProfile(c) && !top.querySelector(":scope > span.label");
-    if (fan) { m.fanMask = !!fan.querySelector(".ic-tw-fan"); var fc = fan.cloneNode(true); fc.querySelectorAll(".ic").forEach(function (x) { x.remove(); }); m.fan = words(fc); }
+    var fan = top.querySelector(".tw-account-label:not([class*=pfp-]), span.label:not([class*=pfp-])");
+    m.noLabel = isProfile(c) && !top.querySelector(":scope > span.label[class*=pfp-]");
+    if (fan) { if (fan.classList.contains("tw-account-label")) m.fanOld = true; m.fanMask = !!fan.querySelector(".ic-tw-fan"); var fc = fan.cloneNode(true); fc.querySelectorAll(".ic").forEach(function (x) { x.remove(); }); m.fan = words(fc); }
     return c;
   }
   // a tweet's video still: one picture straight inside
@@ -7734,6 +7734,14 @@
     var v = o.querySelector(":scope > .voted"); if (!v) return false;
     var c = slugIn(v) ? personBySlug(slugIn(v)) : byCircle(v); if (pollTb.who && pollTb.who !== c) no(); pollTb.who = c; return true;
   }
+  // a results line's words: in Twitter/X's bar span; on Tumblr typed straight in (older HTML: in a tb-bar span, which it keeps)
+  function pollBar(o, m) {
+    if (!pollTb) return o.querySelector(".tw-bar");
+    var b = o.querySelector(":scope > .tb-bar"); if (b) { m.pollBarOld = true; return b; }
+    var d = document.createElement("span"), n = o.firstChild;
+    while (n && n.nodeType === 3) { d.appendChild(n.cloneNode(true)); n = n.nextSibling; }
+    return d.textContent ? d : null;
+  }
   function pollBack(ks, m) {
     // older Twitter/X HTML, from before the 5% bar: a small result on another size keeps it
     if (!pollTb && ks[0]) {
@@ -7748,7 +7756,7 @@
       while (is(ks[0], "p.opt")) {
         var o = ks.shift();
         if (!res) { lines.push(o.textContent); continue; }
-        var bar = o.querySelector(pollTb ? ".tb-bar" : ".tw-bar"), pct = o.querySelector(".pct"); if (!bar || !pct) no();
+        var bar = pollBar(o, m), pct = o.querySelector(".pct"); if (!bar || !pct) no();
         if (votedIn(o, bar)) { m.pollShowVote = true; m.pollVoted = String(lines.length); }
         lines.push(noHide(bar).textContent.replace(/\s*✓$/, "") + " " + pct.textContent);
       }
@@ -7762,7 +7770,7 @@
       var si = sum.querySelector(".pollinfo"); if (si) m.pollinfo = si.textContent;
       var ai = dv.querySelector(":scope > p.pollinfo"); m.pollAfter = ai && ai.textContent !== (m.pollinfo ? m.pollinfo.replace(/\d[\d,]*/, bumpCount) : "") ? ai.textContent : "";
       m.poll = Array.prototype.map.call(dv.querySelectorAll(":scope > p.opt"), function (o, i) {
-        var bar = o.querySelector(pollTb ? ".tb-bar" : ".tw-bar"), pct = o.querySelector(".pct"); if (!bar || !pct) no();
+        var bar = pollBar(o, m), pct = o.querySelector(".pct"); if (!bar || !pct) no();
         if (votedIn(o, bar)) m.pollVote = String(i);
         return noHide(bar).textContent.replace(/\s*✓$/, "") + " " + pct.textContent;
       }).join("\n");
@@ -7777,7 +7785,7 @@
         names.push(dk[0].textContent);
         var rk = kids(dk[1]), inf = is(rk[rk.length - 1], "p.pollinfo") ? rk.pop().textContent : "";
         infos.push(inf === (m.pollinfo ? m.pollinfo.replace(/\d[\d,]*/, bumpCount) : "") ? "" : inf);
-        rows.push(rk.map(function (o) { var pc = o.querySelector(".pct"); if (!is(o, "p.opt.results") || !pc) no(); if (pollTb) votedIn(o, o.querySelector(".tb-bar")); return pc.textContent.replace(/%$/, ""); }));
+        rows.push(rk.map(function (o) { var pc = o.querySelector(".pct"); if (!is(o, "p.opt.results") || !pc) no(); if (pollTb) { pollBar(o, m); votedIn(o, null); } return pc.textContent.replace(/%$/, ""); }));
       });
       m.poll = names.map(function (x, j) { return x + " " + rows[0][j] + "%"; }).join("\n");
       m.pollPick = rows; m.pollPickInfo = infos;
@@ -9477,7 +9485,7 @@
       Array.prototype.forEach.call(box.querySelectorAll("span.label.pfp-" + sl), function (L) {
         var win = null;
         R.labels.forEach(function (r) { var ok = false; try { ok = L.matches(inW(r.sel)); } catch (e) { ok = false; } if (ok && (!win || r.spec >= win.spec)) win = r; });
-        if (!win || !t(win.text) || line(L).querySelector(".tw-account-label")) return;
+        if (!win || !t(win.text) || line(L).querySelector(".tw-account-label, span.label:not([class*=pfp-])")) return;
         var nm = line(L).querySelector("span.name.pfp-" + sl), k = els.indexOf(nm); if (k < 0) return;
         more[k] = (more[k] || "") + " (" + t(win.text).toLowerCase() + ")";
       });
@@ -9597,9 +9605,9 @@
   var ONE_WORDS = { replies: "reply", retweets: "retweet", likes: "like", comments: "comment", votes: "vote", views: "view", members: "member" };
   var ONE_RE = /((?:^|[> ])1(?:<\/span>)?<span class="hide"> )(replies|retweets|likes|comments|votes|views)(?=[<, ])/g;
   function dupOff(html) {
-    if (html.indexOf("pfp-") < 0 || !/class="(lock |tw-account-label")/.test(html)) return html;
+    if (html.indexOf("pfp-") < 0 || !/class="(lock |tw-account-label"|label")/.test(html)) return html;
     var box = document.createElement("div"); box.innerHTML = html;
-    var typed = Array.prototype.slice.call(box.querySelectorAll(".lock:not([class*=pfp-]), .tw-account-label:not([class*=pfp-])")); if (!typed.length) return html;
+    var typed = Array.prototype.slice.call(box.querySelectorAll(".lock:not([class*=pfp-]), .tw-account-label:not([class*=pfp-]), span.label:not([class*=pfp-])")); if (!typed.length) return html;
     var recs = typed.map(function (x) {
       var pv = x.previousSibling, sp = pv && pv.nodeType === 1 && pv.className === "hide" && pv.textContent === " " && x.classList.contains("ic-lock") ? pv : null;
       var r = { x: x, sp: sp, par: x.parentNode, next: x.nextSibling, lock: x.classList.contains("lock") };
