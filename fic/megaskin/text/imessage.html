@@ -429,7 +429,7 @@
   <li><code>imsg</code> - says this box is iMessage, so the bubbles inside it are grey and blue and the right shape.</li>
 </ul>
 
-<p>Real messages also get a hidden name label for readers with the workskin off, which is covered in <a href="#heading">Simple Messages</a>.</p>
+<p>Real messages also get a hidden name label for readers with the work skin off, which is covered in <a href="#heading">Simple Messages</a>.</p>
 
 <p>The <code>&lt;/div&gt;</code> at the very end closes the container, and the one before it closes <code>mob-body</code>. If a chat looks broken, a missing <code>&lt;/div&gt;</code> is the first thing to check.</p>
 
@@ -484,26 +484,26 @@
 <p>For someone without a picture, type their initials in the span instead, and they sit in a grey circle, like a contact with no photo on an iPhone:</p>
 
 <div class="mob imsg">
-  <p class="mob-header"><span class="avatar"><span class="hide">Profile picture </span>S</span><span class="hide"> </span> Scott</p>
+  <p class="mob-header"><span class="avatar"><span class="hide">Profile picture </span>S</span><span class="hide">, </span>Scott</p>
 </div>
 
-<pre><code>&lt;p class="mob-header"&gt;&lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;S&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt; Scott&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="mob-header"&gt;&lt;span class="avatar"&gt;&lt;span class="hide"&gt;Profile picture &lt;/span&gt;S&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;Scott&lt;/p&gt;</code></pre>
 
 <p>Add one of <code>colour1</code> to <code>colour10</code> to the span for a coloured circle instead of the grey one, like <code>&lt;span class="avatar colour4"&gt;S&lt;/span&gt;</code>. For someone with a picture but no profile, put the picture in a <code>pfp</code> span instead of the initials, with alt text (see <a href="core.html#heading">Uploading a Profile Pic</a>):</p>
 
 <div class="mob imsg">
-  <p class="mob-header"><span class="avatar"><span class="pfp"><img src="https://images.squidge.org/images/2026/12/05/GayCrosedHockeySticks.png" alt="Profile picture of Wyatt, rainbow crossed hockey sticks"></span></span><span class="hide"> </span> Wyatt</p>
+  <p class="mob-header"><span class="avatar"><span class="pfp"><img src="https://images.squidge.org/images/2026/12/05/GayCrosedHockeySticks.png" alt="Profile picture of Wyatt, rainbow crossed hockey sticks"></span></span><span class="hide">, </span>Wyatt</p>
 </div>
 
-<pre><code>&lt;p class="mob-header"&gt;&lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/GayCrosedHockeySticks.png" alt="Profile picture of Wyatt, rainbow crossed hockey sticks"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt; &lt;/span&gt; Wyatt&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="mob-header"&gt;&lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img src="https://images.squidge.org/images/2026/12/05/GayCrosedHockeySticks.png" alt="Profile picture of Wyatt, rainbow crossed hockey sticks"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;Wyatt&lt;/p&gt;</code></pre>
 
 <p>A group chat can have a picture too. Put the same <code>avatar</code> span at the start of the header, before the group's name. It takes a picture, initials with a colour, an empty grey circle, or a profile, like the group chat profile in <a href="core.html#heading">Character Profiles</a>. With no span, the group has no picture:</p>
 
 <div class="mob imsg pov-shane">
-  <p class="mob-header"><span class="avatar"><span class="pfp"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Group picture, a blurred photo of a hockey game"></span></span> gays and europeans (and hayden)<span class="hide"> - </span><span>iMessage group</span></p>
+  <p class="mob-header"><span class="avatar"><span class="pfp"><img class="landscape" src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Group picture, a blurred photo of a hockey game"></span></span><span class="hide">, </span>gays and europeans (and hayden)<span class="hide"> - </span><span>iMessage group</span></p>
 </div>
 
-<pre><code>&lt;p class="mob-header"&gt;&lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Group picture, a blurred photo of a hockey game"&gt;&lt;/span&gt;&lt;/span&gt; gays and europeans (and hayden)&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage group&lt;/span&gt;&lt;/p&gt;</code></pre>
+<pre><code>&lt;p class="mob-header"&gt;&lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Group picture, a blurred photo of a hockey game"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;gays and europeans (and hayden)&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage group&lt;/span&gt;&lt;/p&gt;</code></pre>
 
 <p>A group without its own picture shows two of its members instead, overlapping. Wrap two <code>avatar</code> spans in an <code>avatars</code> span, the same as an Instagram group (see <a href="instagram.html#heading">Instagram DM Window</a>). Each one takes a picture, initials with a colour, or a profile:</p>
 
@@ -520,7 +520,7 @@
 <details>
 <summary>How it works: the hidden dash</summary>
 
-<p><code>&lt;span class=&quot;hide&quot;&gt; - &lt;/span&gt;</code> is <strong>only for readers with the workskin off.</strong> Without it the two lines would run together as "IlyaiMessage". With it, they read "Ilya - iMessage".</p>
+<p><code>&lt;span class=&quot;hide&quot;&gt; - &lt;/span&gt;</code> is <strong>only for readers with the work skin off.</strong> Without it the two lines would run together as "IlyaiMessage". With it, they read "Ilya - iMessage".</p>
 
 </details>
 
@@ -578,7 +578,7 @@
   <li><code>&lt;span class=&quot;plus&quot;&gt;+&lt;/span&gt;</code> - the + button.</li>
   <li><code>&lt;span class=&quot;msgbar&quot;&gt;</code> - the box, with the word "iMessage" in it.</li>
   <li><code>&lt;span class=&quot;mic ic ic-mic&quot;&gt;</code> - the microphone. It's one of the skin's icons, which is what <code>ic ic-mic</code> means (see <a href="icons.html#heading">How They Work in the HTML</a>).</li>
-  <li>The <code>hide</code> spans keep a space between them for readers with the workskin off, so it reads "+ iMessage &#127908;" rather than running together.</li>
+  <li>The <code>hide</code> spans keep a space between them for readers with the work skin off, so it reads "+ iMessage &#127908;" rather than running together.</li>
 </ul>
 
 </details>
@@ -674,7 +674,7 @@
 <details>
 <summary>How it works: three empty spans</summary>
 
-<p>Each dot is an empty <code>&lt;span&gt;&lt;/span&gt;</code>, and the skin turns each one into a little circle. The hidden "is typing..." is for readers with the workskin switched off, who would otherwise see nothing at all.</p>
+<p>Each dot is an empty <code>&lt;span&gt;&lt;/span&gt;</code>, and the skin turns each one into a little circle. The hidden "is typing..." is for readers with the work skin switched off, who would otherwise see nothing at all.</p>
 
 </details>
 
@@ -854,11 +854,11 @@
 
 <ul>
   <li><code>&lt;p class=&quot;msg in&quot;&gt;</code> - the bubble. <code>msg</code> makes it a bubble, and <code>in</code> or <code>out</code> says which side it sits on and what colour it is.</li>
-  <li><code>&lt;span class=&quot;hide&quot;&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;</code> - <strong>only for readers with the workskin off.</strong> In a one-to-one chat no names are shown anywhere, so this label is how those readers know who sent what.</li>
+  <li><code>&lt;span class=&quot;hide&quot;&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;</code> - <strong>only for readers with the work skin off.</strong> In a one-to-one chat no names are shown anywhere, so this label is how those readers know who sent what.</li>
   <li><code>are you awake</code> - the message itself.</li>
 </ul>
 
-<p>With the workskin off, this reads:</p>
+<p>With the work skin off, this reads:</p>
 
 <blockquote>
   <p><em>Ilya:</em> are you awake</p>
@@ -989,10 +989,10 @@
 <ul>
   <li>Any emoji works, but each person can only react once, so it's one emoji per tapback.</li>
   <li>It sits on the right-hand corner of a message from someone else, and the left-hand corner of the POV character's, so you don't need to do anything to place it.</li>
-  <li>The two <code>hide</code> spans say who reacted, for readers with the workskin off: <code>[Shane reacted</code> goes before the emoji and <code>]</code> goes after it. With the workskin off, the reaction is a line of its own above the message: [Ilya reacted &#128078;], then <em>Shane:</em> ok yes. go to sleep, we have a game tomorrow.</li>
+  <li>The two <code>hide</code> spans say who reacted, for readers with the work skin off: <code>[Shane reacted</code> goes before the emoji and <code>]</code> goes after it. With the work skin off, the reaction is a line of its own above the message: [Ilya reacted &#128078;], then <em>Shane:</em> ok yes. go to sleep, we have a game tomorrow.</li>
 </ul>
 
-<p>A message with three reactions reads like this with the workskin off:</p>
+<p>A message with three reactions reads like this with the work skin off:</p>
 
 <blockquote>
   <p>Scott:</p>
@@ -1009,7 +1009,7 @@
 
 <h4>Replies</h4>
 
-<p>When someone replies to a particular message, iMessage shows the message they're replying to above the reply, as an outlined bubble with grey words, on the side of whoever sent it, with a grey line from it down to the reply, ending in a curve. Add a <code>quote</code> line with the old message, then put the reply in an <code>imsg-thread</code> box. The <code>quote</code> and the box both get <code>out</code> if the POV character sent the old message, so they sit on the right, or <code>in</code> if the other person did, so they sit on the left. The reply inside keeps its own side. The hidden words round the quote are for readers with the workskin off. The small <code>reply</code> line above it is optional:</p>
+<p>When someone replies to a particular message, iMessage shows the message they're replying to above the reply, as an outlined bubble with grey words, on the side of whoever sent it, with a grey line from it down to the reply, ending in a curve. Add a <code>quote</code> line with the old message, then put the reply in an <code>imsg-thread</code> box. The <code>quote</code> and the box both get <code>out</code> if the POV character sent the old message, so they sit on the right, or <code>in</code> if the other person did, so they sit on the left. The reply inside keeps its own side. The hidden words round the quote are for readers with the work skin off. The small <code>reply</code> line above it is optional:</p>
 
 <div class="mob imsg">
   <div class="mob-body">
@@ -1253,14 +1253,14 @@
 
 </details>
 
-<p>In a group chat, say who called in a <code>hide</code> span straight after the <code>&lt;b&gt;</code>, inside the same line, so readers with the workskin off still know who it was: <code>&lt;p&gt;&lt;b&gt;Missed FaceTime Audio&lt;/b&gt;&lt;span class="hide"&gt; from Ryan&lt;/span&gt;&lt;/p&gt;</code>. There's one in the group chat at the top of the chapter. A one-to-one chat doesn't need it.</p>
+<p>In a group chat, say who called in a <code>hide</code> span straight after the <code>&lt;b&gt;</code>, inside the same line, so readers with the work skin off still know who it was: <code>&lt;p&gt;&lt;b&gt;Missed FaceTime Audio&lt;/b&gt;&lt;span class="hide"&gt; from Ryan&lt;/span&gt;&lt;/p&gt;</code>. There's one in the group chat at the top of the chapter. A one-to-one chat doesn't need it.</p>
 
 <details>
 <summary>How it works: the typed symbol and the lines</summary>
 
 <ul>
   <li>The typed symbol inside the icon (&#128222; for a call, &#127909; for a video call) is what shows if you take the icons out of your skin.</li>
-  <li>Each part is on its own line, so readers with the workskin off see the call as short lines: "&#128222;", "Missed FaceTime Audio", "11:48 PM", "Call Back". A call has no words from anyone, so it doesn't need a hidden name at the start. In a group chat, the hidden "from" after the title says who called.</li>
+  <li>Each part is on its own line, so readers with the work skin off see the call as short lines: "&#128222;", "Missed FaceTime Audio", "11:48 PM", "Call Back". A call has no words from anyone, so it doesn't need a hidden name at the start. In a group chat, the hidden "from" after the title says who called.</li>
 </ul>
 
 </details>
@@ -1437,7 +1437,7 @@
 
 <h4>Link Cards</h4>
 
-<p>When someone sends a link, iMessage turns it into a card with the page's picture, then its title and website on a grey strip. It's grey whoever sent it. Add a <code>link-card</code> in place of a message, with <code>in</code> or <code>out</code> for the side it sits on. Inside go a hidden name line for readers with the workskin off, the picture in a <code>link-img</code> line, the title in <code>link-title</code>, and the website in <code>link-url</code>:</p>
+<p>When someone sends a link, iMessage turns it into a card with the page's picture, then its title and website on a grey strip. It's grey whoever sent it. Add a <code>link-card</code> in place of a message, with <code>in</code> or <code>out</code> for the side it sits on. Inside go a hidden name line for readers with the work skin off, the picture in a <code>link-img</code> line, the title in <code>link-title</code>, and the website in <code>link-url</code>:</p>
 
 <div class="mob imsg">
   <div class="mob-body">
@@ -1542,7 +1542,7 @@
 <details>
 <summary>How it works: the hidden colon</summary>
 
-<p>The <code>who</code> line shows whether the workskin is on or off, so it only needs a hidden colon after the name, to read "Scott:" followed by the message.</p>
+<p>The <code>who</code> line shows whether the work skin is on or off, so it only needs a hidden colon after the name, to read "Scott:" followed by the message.</p>
 
 </details>
 

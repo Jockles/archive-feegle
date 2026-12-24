@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 24: Discord | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=d6468de3" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=d752f2d4" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -1719,7 +1719,7 @@
 <details>
 <summary>How it works: the spans in the header</summary>
 
-<p>The plain span after the channel name is the grey description, and the thin line before it is drawn for you. It sits where the other chat apps put "online" or "last seen". The spans with <code>hide</code> hold text that only shows if a reader has the workskin switched off, like the <code>#</code> and the dash, so the header still makes sense without the styling.</p>
+<p>The plain span after the channel name is the grey description, and the thin line before it is drawn for you. It sits where the other chat apps put "online" or "last seen". The spans with <code>hide</code> hold text that only shows if a reader has the work skin switched off, like the <code>#</code> and the dash, so the header still makes sense without the styling.</p>
 
 </details>
 
@@ -1752,7 +1752,7 @@
 <details>
 <summary>Options: the back arrow and the buttons</summary>
 
-<p>Both are optional. The <code>back</code> span goes first in the header, with the arrow icon and a red <code>badge</code> for the number of unread messages. Leave the <code>badge</code> out for just the arrow. The <code>btns</code> span goes last, with the call, video and search buttons. The symbols inside the icons are for readers with the workskin switched off.</p>
+<p>Both are optional. The <code>back</code> span goes first in the header, with the arrow icon and a red <code>badge</code> for the number of unread messages. Leave the <code>badge</code> out for just the arrow. The <code>btns</code> span goes last, with the call, video and search buttons. The symbols inside the icons are for readers with the work skin switched off.</p>
 
 <p>The back arrow is a phone thing, so <code>wide</code> hides it, along with the &gt; after the name.</p>
 
@@ -2187,7 +2187,7 @@
 
 <h4 id="s24-3-3">24.3.3 Message Text</h4>
 
-<p>The message itself goes in <code>msg in</code>. Discord doesn't draw bubbles, so it's just text, but it's built the same as the other apps. To write a message over several lines, give each line its own <code>msg in</code>, with the name again in a <code>hide</code> span for readers without the workskin:</p>
+<p>The message itself goes in <code>msg in</code>. Discord doesn't draw bubbles, so it's just text, but it's built the same as the other apps. To write a message over several lines, give each line its own <code>msg in</code>, with the name again in a <code>hide</code> span for readers without the work skin:</p>
 
 <div class="mob dc">
   <div class="mob-body">
@@ -2339,7 +2339,7 @@
   &lt;p class="msg in"&gt;&lt;a class="tl egg" href="#t7"&gt;&lt;span class="orig"&gt;fine. three&lt;/span&gt;&lt;span class="tltn"&gt;&lt;span class="hide"&gt; (&lt;/span&gt;fine. three. the car seats can go on the roof&lt;span class="hide"&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;&lt;span class="edited"&gt; (edited)&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
 
-<p>The old wording is a hidden easter egg, an <code>egg</code> translation wrapped round the words in the message (see <a href="core.html#translations">Hidden Text and Easter Eggs</a>). Keep the <code>edited</code> span outside it. Readers with the workskin off see the old message in brackets after the new one. It's optional, so leave the egg out for a plain edited message.</p>
+<p>The old wording is a hidden easter egg, an <code>egg</code> translation wrapped round the words in the message (see <a href="core.html#translations">Hidden Text and Easter Eggs</a>). Keep the <code>edited</code> span outside it. Readers with the work skin off see the old message in brackets after the new one. It's optional, so leave the egg out for a plain edited message.</p>
 
 
 <h4 id="s24-3-6">24.3.6 Emoji Reactions</h4>
@@ -2373,7 +2373,7 @@
 <details>
 <summary>How it works: the hide span, and screen readers</summary>
 
-<p>The <code>hide</code> spans put <em>[Reactions: ]</em> round the line for anyone reading with the workskin switched off, the same as in the other chats. Standard emojis are read out by screen readers, so they don't need a description. Custom ones do, in their <code>alt</code> text.</p>
+<p>The <code>hide</code> spans put <em>[Reactions: ]</em> round the line for anyone reading with the work skin switched off, the same as in the other chats. Standard emojis are read out by screen readers, so they don't need a description. Custom ones do, in their <code>alt</code> text.</p>
 
 </details>
 
@@ -2739,7 +2739,7 @@
 
 <pre><code>&lt;p class="who colour7"&gt;kip.grady &lt;span class="dc-tag"&gt;🎨 ART&lt;/span&gt;&lt;span class="hide"&gt; (&lt;/span&gt;&lt;span class="time"&gt;Today at 2:14 PM&lt;/span&gt;&lt;span class="hide"&gt;):&lt;/span&gt;&lt;/p&gt;</code></pre>
 
-<p>Typed tags show when the workskin is off as well.</p>
+<p>Typed tags show when the work skin is off as well.</p>
 
 </details>
 
@@ -3495,7 +3495,7 @@
 
 <pre><code>&lt;p class="call-video no-video"&gt;&lt;span class="avatar colour7"&gt;KG&lt;/span&gt;&lt;span class="hide"&gt; [Voice call: kip.grady]&lt;/span&gt;&lt;/p&gt;</code></pre>
 
-<p>The <code>hide</code> span says it's a voice call and who's talking, for readers with the workskin switched off.</p>
+<p>The <code>hide</code> span says it's a voice call and who's talking, for readers with the work skin switched off.</p>
 
 </details>
 
@@ -4046,7 +4046,7 @@
 &lt;/div&gt;</code></pre>
 
 <ul>
-  <li>The username is typed, so it shows whether the workskin is on or off, with no hidden copy needed.</li>
+  <li>The username is typed, so it shows whether the work skin is on or off, with no hidden copy needed.</li>
   <li>A wide picture needs <code>class=&quot;landscape&quot;</code> on the picture tag, or it won't fill its circle.</li>
 </ul>
 
@@ -4124,7 +4124,7 @@
 <details>
 <summary>How it works: where the name comes from</summary>
 
-<p>The name can come from their profile as well - here it's Shane's Discord username, with the <code>hide</code> span so readers with the workskin off still know who's talking. Or just type their name in.</p>
+<p>The name can come from their profile as well - here it's Shane's Discord username, with the <code>hide</code> span so readers with the work skin off still know who's talking. Or just type their name in.</p>
 
 </details>
 

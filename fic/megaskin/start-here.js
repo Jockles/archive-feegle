@@ -100,7 +100,7 @@
         box.innerHTML = '<p>Tick the apps you want:</p><div class="sh-tool-apps">' +
           APPS.map(function (a) { return '<label><input type="checkbox" value="' + a[0] + '"' + (a[0] === mine ? " checked" : "") + "> " + esc(a[1]) + "</label>"; }).join("") + "</div>" +
           '<div class="sh-tool-row"><label>Light and dark <select class="sh-tool-mode"><option value="both">Both, to match the reader</option><option value="light">Only light</option><option value="dark">Only dark</option></select></label><label class="sh-tool-ck"><input type="checkbox" class="sh-tool-notes"> With the notes <span class="tut-help" tabindex="0"><span>AO3 takes the notes out when you paste a skin in, so you don\'t need them there. Keep them if you\'re saving the CSS for yourself and want the notes to show what each part does.</span></span></label></div>' +
-          '<p><button type="button" class="sh-tool-copy">Copy the CSS</button> <span class="sh-tool-note" role="status"></span></p>' +
+          '<p><button type="button" class="sh-tool-copy">Copy the skin CSS</button> <span class="sh-tool-note" role="status"></span></p>' +
           '<textarea class="sh-tool-out" readonly aria-label="Your skin\'s CSS"></textarea>' +
           '<p class="sh-tool-size"></p>' +
           "<p>Using profiles? Paste them at the end of the skin. The older looks, like Classic Twitter, and the other email looks are in the full tool.</p>" +
@@ -280,7 +280,7 @@
           '<fieldset class="sh-tool-group"><legend>Name colour</legend><div class="sh-tool-row"><label>The colour of their name in group chats <input type="color" data-f="namecol" value="#5f9a4c"></label></div></fieldset>' +
           '<fieldset class="sh-tool-group"><legend>How it looks</legend>' +
           '<div class="sh-tool-preview"></div>' +
-          '<p><button type="button" class="sh-tool-copy">Copy the CSS</button> <span class="sh-tool-note" role="status"></span></p>' +
+          '<p><button type="button" class="sh-tool-copy">Copy the profile CSS</button> <span class="sh-tool-note" role="status"></span></p>' +
           '<textarea class="sh-tool-out" readonly aria-label="Your profile\'s CSS"></textarea>' +
           "<p>This is a whole profile, the same as the full Profile Maker writes, and it works in every app. Paste it at the end of your skin.</p>" +
           "<p>Then, in the HTML, use the one class <code class='sh-tool-class'>pfp-charlie</code> wherever their name, handle or picture goes, in place of typing them.</p>" +

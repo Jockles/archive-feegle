@@ -1209,7 +1209,7 @@
 
 <h5>Who Reblogged Whom</h5>
 
-<p>When someone reblogs a post without adding anything, the top line shows both names, with the reblog icon between them, in bold grey. Put a <code>tb-reblogged</code> span in <code>who</code>, in place of the bold name. The <code>hide</code> span says "reblogged" for readers with the workskin switched off. Rose's quote post on the feed at the top of the chapter is a reblog of Shane's with nothing added:</p>
+<p>When someone reblogs a post without adding anything, the top line shows both names, with the reblog icon between them, in bold grey. Put a <code>tb-reblogged</code> span in <code>who</code>, in place of the bold name. The <code>hide</code> span says "reblogged" for readers with the work skin switched off. Rose's quote post on the feed at the top of the chapter is a reblog of Shane's with nothing added:</p>
 
 <div class="mob tb post">
   <p class="top">
@@ -1239,7 +1239,7 @@
 
 <h5>Verified Ticks and the Follow Button</h5>
 
-<p>Some blogs have coloured checkmarks after their names. On Tumblr these are bought for fun, so they don't mean a blog is verified - give them to any blog you like. Put a <code>tb-checks</code> span straight after the name, with no space, and <code>ic-checks-2</code>, <code>ic-checks-4</code>, <code>ic-checks-6</code>, <code>ic-checks-8</code>, <code>ic-checks-10</code> or <code>ic-checks-12</code> for how many, or <code>ic-checks-blue</code> for two blue ones. Type the checkmarks inside it too, for readers with the workskin switched off: <code>&lt;span class=&quot;tb-checks ic ic-checks-6&quot;&gt;&amp;#10003;&amp;#10003;&amp;#10003;&amp;#10003;&amp;#10003;&amp;#10003;&lt;/span&gt;</code>.</p>
+<p>Some blogs have coloured checkmarks after their names. On Tumblr these are bought for fun, so they don't mean a blog is verified - give them to any blog you like. Put a <code>tb-checks</code> span straight after the name, with no space, and <code>ic-checks-2</code>, <code>ic-checks-4</code>, <code>ic-checks-6</code>, <code>ic-checks-8</code>, <code>ic-checks-10</code> or <code>ic-checks-12</code> for how many, or <code>ic-checks-blue</code> for two blue ones. Type the checkmarks inside it too, for readers with the work skin switched off: <code>&lt;span class=&quot;tb-checks ic ic-checks-6&quot;&gt;&amp;#10003;&amp;#10003;&amp;#10003;&amp;#10003;&amp;#10003;&amp;#10003;&lt;/span&gt;</code>.</p>
 
 <p>rinkrat has four in the poll at the top of the chapter, and samthecat has the two blue ones in <a href="tumblr.html#heading">Uploading a Profile Pic</a>:</p>
 
@@ -1879,7 +1879,7 @@
 
 <p>Before anyone's voted, the options are blue outlines. Each option gets its own <code>&lt;details class=&quot;pick&quot;&gt;</code>, with the option in a <code>&lt;summary class=&quot;opt&quot;&gt;</code> and a full copy of the results in a <code>poll-results</code> box. Whichever option is tapped, its results cover the poll. It's a lot of HTML, but it's mostly copy and paste - only the voter's picture moves.</p>
 
-<p>In the results, each option has <code>results</code> and a bar size from <code>p0</code> to <code>p100</code>. The words go in a <code>tb-bar</code> span and the percentage in a <code>pct</code> span, the same as a poll on a tweet, with a <code>hide</code> span between them for readers with the workskin switched off. The voter's picture goes on the option they picked, in a <code>voted</code> span with a <code>pfp</code> span inside like any other picture. It can be initials with a colour instead, like any circle: <code>&lt;span class="voted colour2"&gt;RL&lt;/span&gt;</code>.</p>
+<p>In the results, each option has <code>results</code> and a bar size from <code>p0</code> to <code>p100</code>. The words go in a <code>tb-bar</code> span and the percentage in a <code>pct</code> span, the same as a poll on a tweet, with a <code>hide</code> span between them for readers with the work skin switched off. The voter's picture goes on the option they picked, in a <code>voted</code> span with a <code>pfp</code> span inside like any other picture. It can be initials with a colour instead, like any circle: <code>&lt;span class="voted colour2"&gt;RL&lt;/span&gt;</code>.</p>
 
 <p>Once a vote is in, it can't be taken back, the same as Tumblr. Refreshing the page resets it.</p>
 
@@ -1989,7 +1989,7 @@
 
 <h4>Notes Along the Bottom</h4>
 
-<p>The bottom row is <code>stats</code>, after <code>text</code> and the tags. Each button and its count is a <code>stat</code> paragraph, the same as on a tweet or an Instagram post: the button, the number, then a <code>hide</code> span saying what the number is, for readers with the workskin switched off:</p>
+<p>The bottom row is <code>stats</code>, after <code>text</code> and the tags. Each button and its count is a <code>stat</code> paragraph, the same as on a tweet or an Instagram post: the button, the number, then a <code>hide</code> span saying what the number is, for readers with the work skin switched off:</p>
 
 <div class="mob tb post">
   <div class="stats">
@@ -2473,7 +2473,7 @@
 <details>
 <summary>How it works: the hidden blog name</summary>
 
-<p>That's for readers with the workskin switched off. The blog name comes from the CSS, so without it they wouldn't know who posted (see <a href="core.html#heading">Character Appearances and Profiles</a> and <a href="core.html#heading">Accessibility</a>).</p>
+<p>That's for readers with the work skin switched off. The blog name comes from the CSS, so without it they wouldn't know who posted (see <a href="core.html#heading">Character Appearances and Profiles</a> and <a href="core.html#heading">Accessibility</a>).</p>
 
 </details>
 
