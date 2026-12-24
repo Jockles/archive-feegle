@@ -101,6 +101,8 @@
 #workskin .igdm .avatar{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;overflow:hidden;color:#000000;font-weight:bold;font-size:0.72em;line-height:1}
 /* the header circle: initials sit in the middle, in bold */
 #workskin .igdm .mob-header .avatar{display:flex;align-items:center;justify-content:center;float:left;width:36px;height:36px;margin:0 0.7em 0 0;color:#000000;font-size:0.8em;font-weight:bold;line-height:1}
+/* with nothing under the name, it sits in the middle of the picture */
+#workskin .igdm .mob-header:has(>.avatar)>.chat-name:not(:has(~span:not(.hide):not(.btns))){line-height:36px}
 /* the header's grey text colour mustn't reach the initials */
 #workskin .igdm.theme-dark .mob-header .avatar{color:#000000}
 #workskin .igdm .mob-header .avatar .pfp,#workskin .igdm.theme-dark .mob-header .avatar .pfp{color:inherit}

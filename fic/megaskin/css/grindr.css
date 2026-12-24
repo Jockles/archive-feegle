@@ -22,6 +22,8 @@
 #workskin .gr .mob-header:has(>.chat-name)>.btns{position:absolute;top:50%;right:0.9em;margin-top:-0.68em}
 #workskin .gr .mob-header>.chat-name{display:block;font-weight:bold}
 #workskin .gr .mob-header>.chat-name~span:not(.btns):not(.hide){display:block;color:#a0a0aa;font-size:0.85em}
+/* with nothing under the name, it sits in the middle of the picture */
+#workskin .gr .mob-header:has(>.avatar)>.chat-name:not(:has(~span:not(.hide):not(.btns))){padding:0.525em 0}
 #workskin .gr .mob-header .ic{width:1.35em;height:1.35em}
 #workskin .gr .mob-header .btns .ic{margin-left:1em}
 /* the green dot for someone online: add online to the name */
