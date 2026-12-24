@@ -119,6 +119,7 @@
 #workskin .tw .poll-results,#workskin .tw-reply .poll-results{display:block;position:absolute;top:-0.35em;left:0;right:0;z-index:1;background:#ffffff}
 /* how long each bar is */
 #workskin .tw .opt.p0 .tw-bar,#workskin .tw-reply .opt.p0 .tw-bar{width:0%}
+#workskin .tw .opt.p5 .tw-bar,#workskin .tw-reply .opt.p5 .tw-bar{width:5%}
 #workskin .tw .opt.p10 .tw-bar,#workskin .tw-reply .opt.p10 .tw-bar{width:10%}
 #workskin .tw .opt.p20 .tw-bar,#workskin .tw-reply .opt.p20 .tw-bar{width:20%}
 #workskin .tw .opt.p25 .tw-bar,#workskin .tw-reply .opt.p25 .tw-bar{width:25%}
