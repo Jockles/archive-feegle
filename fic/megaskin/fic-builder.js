@@ -170,6 +170,7 @@
     if (chat.dmWith) b.dmWith = ids[chat.dmWith];
     if (chat.mails) b.mails = chat.mails.map(function (e) { return Object.assign(newMailItem(), e, { from: ids[e.from] || "" }); });
     if (chat.callWith) b.callWith = ids[chat.callWith] || chat.callWith;
+    if (chat.callVoiceWho) b.callVoiceWho = ids[chat.callVoiceWho] || chat.callVoiceWho;
     if (chat.callBarWho) b.callBarWho = ids[chat.callBarWho];
     if (chat.startFaceList) b.startFaceList = chat.startFaceList.map(function (x) { return { emoji: x.emoji || "", pic: x.pic || "", alt: x.alt || "" }; });
     if (chat.groupPics) b.groupPics = chat.groupPics.map(function (n) { return ids[n]; });
@@ -1992,7 +1993,9 @@
     return /,/.test(n) ? out.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : out;
   }
   // Like is a details box: a click turns it blue (or grey again, if it starts liked) and changes the number
+  // (without "Clickable like" it's a plain line, like the other two buttons)
   function fbLike(m) {
+    if (m.likeClick === false) return '<p class="stat likes' + (m.liked ? " liked" : "") + '"><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count">' + (t(m.fbN) ? " " + esc(t(m.fbN)) : "") + "</span></p>";
     return '<details class="stat likes' + (m.liked ? " liked" : "") + ' tog"><summary><span class="ic ic-fb-like">&#128077;</span><span class="word"> Like</span><span class="count">' +
       (t(m.fbN) ? ' <span class="off">' + esc(t(m.fbN)) + "</span>" + hid(" (") + '<span class="on">' + esc(fbLikeOn(m)) + "</span>" + hid(" once liked)") : "") + "</span></summary></details>";
   }
@@ -2167,9 +2170,9 @@
       }
     }
     h.push('<div class="fb-grid"><div>' + field(P + ".fbReacts", "Reaction emoji", { ph: "emoji" }) + "</div><div>" + field(P + ".fbN", "Reactions", { ph: "214" }) + "</div><div>" +
-      field(P + ".fbC", "Comments", { ph: "38" }) + "</div><div>" + field(P + ".fbS", "Shares", { ph: "12" }) + "</div><div>" + field(P + ".liked", "Liked", { type: "check", re: true }) + "</div><div>" + field(P + ".noShare", "No Share button", { type: "check" }) + "</div></div>");
+      field(P + ".fbC", "Comments", { ph: "38" }) + "</div><div>" + field(P + ".fbS", "Shares", { ph: "12" }) + "</div><div>" + field(P + ".liked", "Liked", { type: "check", re: true }) + "</div><div>" + field(P + ".likeClick", "Clickable like", { type: "check", re: true }) + "</div><div>" + field(P + ".noShare", "No Share button", { type: "check" }) + "</div></div>");
     h.push(field(P + ".fbNames", "Who reacted", { ph: "Kara Pang and 23 others" }));
-    if (t(m.fbN)) h.push(field(P + ".fbOn", "Reactions after a click on Like", { ph: fbLikeOn(Object.assign({}, m, { fbOn: "" })) }));
+    if (t(m.fbN) && m.likeClick !== false) h.push(field(P + ".fbOn", "Reactions after a click on Like", { ph: fbLikeOn(Object.assign({}, m, { fbOn: "" })) }));
     h.push('<h4 class="fb-h">Comments</h4>' + field(P + ".sortOn", "Sort line above them", { type: "check", re: true }) + (m.sortOn ? field(P + ".sortText", "", { ph: "Most relevant", wrap: true }) : ""));
     if (m.cms.length) h.push(fbCommentRows(bi, mi, m.cms, P + ".cms", []));
     h.push("<p>" + btn("fbc-add:" + bi + ":" + mi, "+ Add a comment") + "</p>");
@@ -3622,6 +3625,7 @@
     "blocks.N.msgs.N.fbNames:fb": "Who reacted, like 'Kara Pang and 23 others'. Only the 2017 to 2019 look shows it. Leave it empty for none.",
     "blocks.N.msgs.N.fbN:fb": "How many reactions. It shows on the Like button. Leave it empty for none.",
     "blocks.N.msgs.N.liked:fb": "Starts the Like button blue, as if the phone owner has liked it. Readers can click Like to turn it on or off.",
+    "blocks.N.msgs.N.likeClick:fb": "Readers can click Like: it turns blue and the number goes up by one. Without the tick it's a plain button.",
     "blocks.N.msgs.N.fbOn:fb": "The Like count once a reader clicks it. Leave it empty for one more than the reactions. Type it for numbers like 1.2K.",
     "blocks.N.msgs.N.fbC:fb": "How many comments. It shows on the Comment button, and doesn't have to match the comments below.",
     "blocks.N.msgs.N.fbS:fb": "How many shares. It shows on the Share button.",
@@ -8364,9 +8368,10 @@
     m.liked = st[0].classList.contains("liked");
     // Like: a details box (or an older plain line)
     if (is(st[0], "details.stat.likes")) {
+      m.likeClick = true;
       var off = st[0].querySelector(".count .off"), on = st[0].querySelector(".count .on");
       if (off) { if (!t(m.fbN)) m.fbN = off.textContent.trim(); if (on && on.textContent.trim() !== fbLikeOn(m)) m.fbOn = on.textContent.trim(); }
-    } else if (is(st[0], "p.stat.likes")) { var lc = st[0].querySelector(".count"); if (lc && !t(m.fbN)) m.fbN = lc.textContent.trim(); }
+    } else if (is(st[0], "p.stat.likes")) { m.likeClick = false; var lc = st[0].querySelector(".count"); if (lc && !t(m.fbN)) m.fbN = lc.textContent.trim(); }
     else no();
     [["fbC", "comments"], ["fbS", "shares"]].slice(0, st.length - 1).forEach(function (x, k) {
       if (!is(st[k + 1], "p.stat." + x[1])) no();
