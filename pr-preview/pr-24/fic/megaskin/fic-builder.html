@@ -268,6 +268,11 @@
           <tr><th>Download</th><td><button type="button" data-act="save-html">Download the HTML</button> <button type="button" data-act="save-skin">Download the CSS</button> <button type="button" data-act="save-css">Download the profiles</button><p class="hint">'Download the CSS' is a whole work skin with just what your chats use. 'Download the profiles' is your characters only. For a skin with other apps too, use the <a href="skin-builder.html">Skin Builder</a>.</p></td></tr>
           <tr><th><label for="fb-open-html">Open an HTML file</label></th><td><input type="file" id="fb-open-html" accept=".html,.htm,text/html"></td></tr>
           <tr><th><label for="fb-open-css">Open a CSS file</label></th><td><input type="file" id="fb-open-css" class="fb-open-css" accept=".css,text/css,text/plain"></td></tr>
+          <tr><td colspan="2"><details id="fb-names"><summary>File names</summary>
+            <p class="hint">What 'Download the HTML' and 'Download the profiles' call their files. Opening a file fills its name in. Leave a box empty for the usual name.</p>
+            <div class="fb-grid"><div><label for="fb-name-html">HTML file</label><input type="text" id="fb-name-html" placeholder="megaskin-chats.html"></div>
+            <div><label for="fb-name-css">CSS file (profiles)</label><input type="text" id="fb-name-css" placeholder="megaskin-profiles.css"></div></div>
+          </details></td></tr>
           <tr><td colspan="2"><span class="fb-ex-h">Load an example</span><div class="fb-examples">
             <div><label for="fb-ex-feed">Feeds and posts</label><div class="fb-nowrap"><select id="fb-ex-feed"></select><button type="button" class="fb-plus" data-act="example:feed" aria-label="Load this feed or post">+</button></div></div>
             <div><label for="fb-ex-chat">Chats and messages</label><div class="fb-nowrap"><select id="fb-ex-chat"></select><button type="button" class="fb-plus" data-act="example:chat" aria-label="Load this chat">+</button></div></div>
@@ -367,7 +372,7 @@
 <script src="skin-css.js?v=2"></script>
 <script src="class-names.js?v=27"></script>
 <script src="fic-builder-examples.js?v=144"></script>
-<script src="fic-builder.js?v=421"></script>
+<script src="fic-builder.js?v=422"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
