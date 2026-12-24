@@ -1287,7 +1287,7 @@
 
 <h5>The 2020 Twitter Redesign</h5>
 
-<p>For a fic set before mid-2023, when Twitter became X, you can switch the timeline back to Twitter's 2020 redesign, which it kept until then. Add <code>twc20</code> to the thread, and write <code>Twitter</code> in the <code>logo</code> span instead of the X:</p>
+<p>For a fic set before mid-2023, when Twitter became X, you can switch the timeline back to Twitter's 2020 redesign, which it kept until then. Add <code>twc20</code> to the <code>tw-feed</code>, and write <code>Twitter</code> in the <code>logo</code> span instead of the X:</p>
 
 <pre><code>&lt;div class="tw-feed app twc20 pov-ilya"&gt;
   &lt;div class="app-screen"&gt;
@@ -1816,7 +1816,7 @@
 
 <pre><code>#workskin .tw-handle:has(&gt; .handle.pfp-rose) ~ .time::before { content: ""; }</code></pre>
 
-<p>The fan account line goes in a <code>label</code> span at the end of the <code>top</code> line. Every tweet example in this chapter that uses a profile already has one, so copied HTML is ready for it. It's empty, and it shows nothing and takes no space until the profile has a line for it. The line can say "Fan account", "Parody account" or anything else, and the mask goes in front of it for you:</p>
+<p>The fan account line goes in a <code>label</code> span at the end of the <code>top</code> line. Every tweet example in this chapter that uses a profile already has one, so copied HTML is ready for it. It's empty, and it shows nothing and takes no space until the profile has a line for it. The line can say "Fan account", "Parody account" or anything else, and the little mask icon Twitter/X puts on fan and parody accounts goes in front of it for you:</p>
 
 <pre><code>&lt;span class="label pfp-rose"&gt;&lt;/span&gt;</code></pre>
 
@@ -3513,22 +3513,12 @@
 
 <div class="mob twdm">
   <div class="mob-body">
-    <p class="msg out voice">
-      <span class="hide"><em>Ilya:</em> [Voice message] </span>
-      <span class="play ic ic-play">&#9654;</span>
-      <span class="wave"></span>
-      <span class="length">0:02</span>
-    </p>
+    <p class="msg out"><span class="hide"><em>Ilya:</em> </span>Did you land</p>
     <p class="status">Seen</p>
   </div>
 </div>
 
-<pre><code>&lt;p class="msg out voice"&gt;
-  &lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; [Voice message] &lt;/span&gt;
-  &lt;span class="play ic ic-play"&gt;&amp;#9654;&lt;/span&gt;
-  &lt;span class="wave"&gt;&lt;/span&gt;
-  &lt;span class="length"&gt;0:02&lt;/span&gt;
-&lt;/p&gt;
+<pre><code>&lt;p class="msg out"&gt;&lt;span class="hide"&gt;&lt;em&gt;Ilya:&lt;/em&gt; &lt;/span&gt;Did you land&lt;/p&gt;
 &lt;p class="status"&gt;Seen&lt;/p&gt;</code></pre>
 
 <h4>Reactions</h4>
@@ -3963,7 +3953,7 @@
 
 <p><strong>Note:</strong> a wallpaper covers the light or dark theme's background, so pick a pale one for <code>theme-light</code> and a dark one for <code>theme-dark</code>. The bubbles and text keep their theme colours on top of it.</p>
 
-<p>The POV character's wallpaper from their profile (see <a href="core.html#heading">Character Profiles</a>) works here too: add <code>#workskin .mob.twdm.pov-yuna</code> to the start of their wallpaper line, with a comma after it.</p>
+<p>A wallpaper set in the POV character's profile can work here too (see <a href="building-a-profile.html#backgrounds">Phone Backgrounds</a> in Building a Profile).</p>
 
 <p>For a picture you only want behind one chat, put <code>&lt;p class=&quot;chat-wall&quot;&gt;&lt;img src=&quot;LINK&quot; alt=&quot;&quot;&gt;&lt;/p&gt;</code> as the very first thing in the chat, before the header. It needs no CSS of your own, and the small grey words get their boxes on it too.</p>
 

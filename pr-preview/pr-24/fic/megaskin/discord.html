@@ -1580,10 +1580,8 @@
 <p>The first step is a container for the Discord window:</p>
 
 <div class="mob dc"></div>
-<div class="mob dc"></div>
 
-<pre><code>&lt;div class="mob dc"&gt;&lt;/div&gt;
-&lt;div class="mob dc"&gt;&lt;/div&gt;</code></pre>
+<pre><code>&lt;div class="mob dc"&gt;&lt;/div&gt;</code></pre>
 
 <p><code>dc</code> is the module class for Discord. Everything else in this chapter goes inside this container.</p>
 
@@ -2163,7 +2161,7 @@
 
 <h4 id="s25-3-1">25.3.1 Simple Message</h4>
 
-<p>A Discord message needs four things: a profile picture, a name, a timestamp and the message itself. They all go inside a <code>row</code>:</p>
+<p>A Discord message needs four things: a profile picture, a name, a timestamp and the message itself. They all go inside a <code>row</code>. <code>avatar</code> is the round profile picture and <code>who</code> is the name line (see <a href="#characters">Characters</a>):</p>
 
 <div class="mob dc">
   <div class="mob-body">
@@ -2201,7 +2199,7 @@
 
 <h4 id="s25-3-2">25.3.2 Message Timestamp</h4>
 
-<p><code>avatar</code> is the round profile picture and <code>who</code> is the name line (see <a href="#characters">Characters</a>). Each message has a timestamp next to the name, in a span with <code>time</code>. You can write anything in it, like "10/05/2026", "Yesterday at 9:40 AM" or "Today at 9:15 AM".</p>
+<p>Each message has a timestamp next to the name, in a span with <code>time</code>. You can write anything in it, like "10/05/2026", "Yesterday at 9:40 AM" or "Today at 9:15 AM".</p>
 
 <h4 id="s25-3-3">25.3.3 Message Text</h4>
 
@@ -2764,11 +2762,11 @@
 <details>
 <summary>Options: making a server tag</summary>
 
-<p>Discord only lets you pick from a small set of pictures for a server tag, but here it's just an emoji or a picture, so use whatever you like. In the profile, one line sets the emoji and the letters:</p>
+<p>Discord only lets you pick from a small set of pictures for a server tag, but here it's just an emoji or a picture, so use whatever you like. In the profile, one line sets the emoji and the letters. <code>::before</code> means "put this in front", and <code>content</code> is what to put there:</p>
 
 <pre><code>#workskin .dc .dc-tag.pfp-shane::before { content: "❤️ PUCK"; }</code></pre>
 
-<p>For a little picture instead of an emoji, leave the emoji out of that line and add one more, with the picture's web address. The extra padding makes room for the picture:</p>
+<p>For a little picture instead of an emoji, leave the emoji out of that line and add one more, with the picture's web address. <code>padding-left</code> is the room it leaves for the picture:</p>
 
 <pre><code>#workskin .dc .dc-tag.pfp-shane { background-image: url(https://images.squidge.org/images/2026/12/05/GayCrosedHockeySticks.png); padding-left: 1.125rem; }</code></pre>
 
