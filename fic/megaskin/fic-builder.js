@@ -305,7 +305,7 @@
       x.apps = x.apps || {};
     });
     c.prof = { slug: c.example, pic: d.pic, piccol: hex.test(d.piccol) ? d.piccol : "#888888", nopiccol: !d.piccolSet, initials: d.initials || "", namecol: hex.test(d.namecol) ? d.namecol : "#666666", namecoldarkon: hex.test(d.namecoldark), namecoldark: hex.test(d.namecoldark) ? d.namecoldark : "#9db4e8",
-      handle: d.handle, email: d.email, apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dccoldarkon: !!d.dccoldark, dccoldark: d.dccoldark || "#f0a07e", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, flairs: d.flairs || [], lock: d.lock || {}, twlabel: d.twlabel || "", twlabelicon: d.twlabelicon || "", wacolon: !!d.wacol, wacol: d.wacol || (hex.test(d.namecol) ? d.namecol : "#1f7aec"), wacoldarkon: !!d.wacoldark, wacoldark: d.wacoldark || d.wacol || "#53bdeb", alts: d.alts || [], extra: d.extra || "",
+      handle: d.handle, email: d.email, wanum: d.wanum || "", apps: d.apps, dccolon: !!d.dccol, dccol: d.dccol || "#e8734a", dccoldarkon: !!d.dccoldark, dccoldark: d.dccoldark || "#f0a07e", dctag: d.dctag || "", dctagemoji: d.dctag ? d.dctagemoji || "" : "", dctagpic: d.dctagpic || "", tbsq: d.tbsq, tbchecks: d.tbchecks || "", ticks: d.ticks || {}, flairs: d.flairs || [], lock: d.lock || {}, twlabel: d.twlabel || "", twlabelicon: d.twlabelicon || "", wacolon: !!d.wacol, wacol: d.wacol || (hex.test(d.namecol) ? d.namecol : "#1f7aec"), wacoldarkon: !!d.wacoldark, wacoldark: d.wacoldark || d.wacol || "#53bdeb", alts: d.alts || [], extra: d.extra || "",
       saved: d.saved, accounts: d.accounts, wallcolon: !!d.wallcol, wallcol: d.wallcol || "#dfeaf6", wallpic: d.wallpic, walls: wallsBlank() };
     MP.WALLS.forEach(function (k) {
       var w = d.walls[k]; if (!w) return;
@@ -423,11 +423,25 @@
     // the label for readers with the style off
     return (wa && c && !isProfile(c) && c.num.trim() ? "~ " : "") + shownName(c);
   }
-  function waName(c) {
-    // a name as WhatsApp shows it in a group: profile, or typed with a phone number
-    if (isProfile(c)) return profileName(c);
+  // WhatsApp, someone the phone hasn't saved: "~", their own name, and their number (from their profile, or a one-off's Cast card)
+  function waNumOf(c) { if (!c) return ""; if (!isProfile(c)) return t(c.num); var a = altOf(c); return t(a && a.wanum) || t(c.prof && c.prof.wanum); }
+  // a one-off with a number typed has always shown it, so that stays the start for them; a profile starts saved
+  function waNoDef(c) { return !!c && !isProfile(c) && !!t(c.num); }
+  // is this message (or the typing dots) from someone unsaved? Chosen per message in a group, and by the header's tick one to one
+  function waNo(b, m, c) { if (!b.group) return b.headNo === true || waNoDef(c); return m && typeof m.waNo === "boolean" ? m.waNo : waNoDef(c); }
+  // the typing dots only say "~" when ticked, so chats made before this stay as they were
+  function waNoStart(m, c) { return m && m.from === "typing" ? false : waNoDef(c); }
+  function waNoM(b, m, c) { return m && m.from === "typing" ? (b.group ? m.waNo === true : b.headNo === true) : waNo(b, m, c); }
+  function waOwnSpan(c) { return '<span class="name pfp-' + slugOf(c) + '"><span class="hide">' + esc(nameOf(c)) + "</span></span>"; }
+  function waNoSpan(c) { return isProfile(c) ? '<span class="wa-no pfp-' + slugOf(c) + '"><span class="hide">' + esc(waNumOf(c)) + "</span></span>" : '<span class="wa-no">' + esc(waNumOf(c)) + "</span>"; }
+  // the label for readers with the style off
+  function waPlain(c, uns) { return uns ? "~ " + (isProfile(c) ? nameOf(c) : shownName(c)) : shownName(c); }
+  function waName(c, uns) {
+    // a name as WhatsApp shows it in a group: saved (a profile's name, or typed), or unsaved with a phone number
+    if (uns === undefined) uns = waNoDef(c);
+    if (isProfile(c)) return uns ? "~ " + waOwnSpan(c) + '<span class="hide"> </span>' + waNoSpan(c) : profileName(c);
     var n = esc(nameOf(c));
-    if (c.num.trim()) return "~ " + n + '<span class="hide"> </span><span class="wa-no">' + esc(c.num.trim()) + "</span>";
+    if (uns) return "~ " + n + (waNumOf(c) ? '<span class="hide"> </span>' + waNoSpan(c) : "");
     return n;
   }
   // a one-off's colour class: colour1 to colour10 from the skin
@@ -780,8 +794,8 @@
 
   // the words after the delivered and sent ticks, for readers with the style off (older HTML without them still reads, and gets them)
   var WA_TICK_WORDS = { delivered: '<span class="hide"> Delivered</span>', sent: '<span class="hide"> Sent</span>' };
-  function waPfp(c) {
-    if (isProfile(c)) return '<p class="avatar"><span class="pfp pfp-' + slugOf(c) + '"></span></p>';
+  function waPfp(c, uns) {
+    if (isProfile(c)) return '<p class="avatar' + (uns ? " unsaved" : "") + '"><span class="pfp pfp-' + slugOf(c) + '"></span></p>';
     var u = picUrl(c.pic);
     if (u) return '<p class="avatar ' + colourClass(c) + '"><span class="pfp"><img ' + (c.land ? 'class="landscape" ' : "") + 'src="' + esc(u) + '" alt="' + esc(c.alt.trim() || ("Profile picture of " + nameOf(c))) + '"></span></p>';
     return '<p class="avatar ' + colourClass(c) + '">' + (c.showInitials !== false ? esc(initials(c)) : "") + "</p>";
@@ -798,8 +812,10 @@
     if (!q) return "";
     var qc = char(q.from); if (!qc) return "";
     var you = q.from === b.pov;
-    var cls = you ? " colour8" : (!isProfile(qc) && b.group ? " " + colourClass(qc) : "");
-    var who = you ? "You" : waName(qc);
+    // saved or not: as the message it quotes, or for one from before the chat, as it was read (or the usual for them)
+    var qu = !you && (b.group && q.id === "ext" ? (typeof m.qNo === "boolean" ? m.qNo : waNoDef(qc)) : waNo(b, q, qc));
+    var cls = you ? " colour8" : isProfile(qc) ? (qu ? " pfp-" + slugOf(qc) + " unsaved" : "") : (b.group ? " " + colourClass(qc) : "");
+    var who = you ? "You" : isProfile(qc) && qu ? "~ " + waOwnSpan(qc) : waName(qc, qu);
     var txt = plain(q.text).trim(), th = !m.qPlain && imsgThumb(q);
     // a reply to a photo or video: a camera (or film) and its caption or the word, then a small square of it on the right
     if (th) return '<p class="quote' + cls + (th.video ? " video" : "") + '"><span class="hide">[Replying to </span><b>' + who + '</b><span class="hide">:</span><br>' + (th.video ? "&#127909; " : "&#128247; ") + esc(txt || (th.video ? "Video" : "Photo")) +
@@ -809,7 +825,7 @@
     return '<p class="quote' + cls + '"><span class="hide">[Replying to </span><b>' + who + '</b><span class="hide">:</span><br>' + esc(txt) + '<span class="hide">]</span></p>';
   }
   function waHTML(b) {
-    var L = [], last = "", lastSide = "";
+    var L = [], last = "", lastSide = "", lastNo = false;
     L.push('<div class="' + containerClass(b, "wa") + '">');
     // a one-off wallpaper picture, just for this chat: it goes first, behind everything else
     if (chatWall(b)) L.push(chatWall(b));
@@ -821,8 +837,11 @@
       if (b.group && !sub) sub = o.map(nameOf).concat(["You"]).join(", ");
       // the back arrow, the picture, the name, the status line under it, then the buttons
       pc = b.headPic === false ? "" : labeled(pc.replace(/^<p /, "<span ").replace(/<\/p>$/, "</span>"), b);
-      L.push("  " + '<p class="mob-header"><span class="back"><span class="ic ic-back">&#8592;</span></span>' + pc +
-        '<span class="chat-name">' + headTitle(b) + "</span>" + (sub ? '<span class="hide"> - </span><span>' + esc(sub) + "</span>" : "") +
+      // one to one with someone unsaved: the number alone is the chat's name
+      var hn = !b.group && b.headNo === true && o[0] ? o[0] : null;
+      var subH = sub ? esc(sub) : "";
+      L.push("  " + '<p class="mob-header' + (hn ? " unsaved" : "") + '"><span class="back"><span class="ic ic-back">&#8592;</span></span>' + pc +
+        '<span class="chat-name">' + (hn ? waNoSpan(hn) : headTitle(b)) + "</span>" + (subH ? '<span class="hide"> - </span><span>' + subH + "</span>" : "") +
         '<span class="btns"><span class="ic ic-video">&#127909;</span><span class="ic ic-menu">&#8942;</span></span></p>');
     } else if (b.header !== "none") L.push("  " + mobHead(b));
     L.push('  <div class="mob-body">');
@@ -832,16 +851,18 @@
       if (m.from === "typing") {
         var tc = typer(b, m); if (!tc) return;
         // the same dots as every app, with the name hidden; in a group with pictures, in a row after their picture
-        var tOut = tc.id === b.pov;
-        var tb = ['<p class="msg ' + (tOut ? "out" : "in") + ' tail typing-indicator' + animCls(m.anim, m.animCol) + '"><span class="hide">' + typingHide(tc, true) + "</span><span></span><span></span><span></span></p>"];
-        if (b.group && !tOut && b.pics) tb = ['<div class="row">', "  " + waPfp(tc)].concat(ind(tb, 1)).concat(["</div>"]);
+        var tOut = tc.id === b.pov, tu = !tOut && waNoM(b, m, tc);
+        var tb = ['<p class="msg ' + (tOut ? "out" : "in") + ' tail typing-indicator' + animCls(m.anim, m.animCol) + '"><span class="hide">' + (tu ? "<em>" + esc(waPlain(tc, true)) + "</em> is typing..." : typingHide(tc, true)) + "</span><span></span><span></span><span></span></p>"];
+        if (b.group && !tOut && b.pics) tb = ['<div class="row">', "  " + waPfp(tc, tu)].concat(ind(tb, 1)).concat(["</div>"]);
         body = body.concat(tb);
         last = ""; return;
       }
       var c = char(m.from); if (!c) return;
       var out = m.from === b.pov, side = out ? "out" : "in";
-      var first = last !== m.from;
-      last = m.from;
+      // unsaved (a "~" and a number by the name) or saved; a change partway through someone's messages shows their name again
+      var un = out ? waNoDef(c) : waNo(b, m, c);
+      var first = last !== m.from || (b.group && !out && un !== lastNo);
+      last = m.from; lastNo = un;
       var showWho = b.group && !out && first;
       var rows = b.group && b.pics && !out;
       var photos = shownPhotos(m);
@@ -855,12 +876,12 @@
       // the little tail goes on the first message in a run, unless the writer moved it
       var tail = typeof m.tail === "boolean" ? m.tail : first;
       var cls = "msg " + side + (tail ? " tail" : "") + (card === "contact" ? " contact" : photos.length || vreal ? " gallery" : link && !card ? " share" : "");
-      var label = hideLabel(plainName(c, true));
+      var label = hideLabel(waPlain(c, un));
       var inner = [];
       var open = '<div class="' + cls + '">';
       if (showWho && m.call) showWho = false; // a call has no words from anyone, so no name
-      if (showWho) inner.push('<p class="who ' + (isProfile(c) ? "pfp-" + slugOf(c) : colourClass(c)) + '">' + waName(c) + '<span class="hide">:</span></p>');
-      else if (photos.length || vreal || link || card === "contact") open += '<p class="hide"><em>' + esc(plainName(c, true)) + ":</em></p>";
+      if (showWho) inner.push('<p class="who ' + (isProfile(c) ? "pfp-" + slugOf(c) + (un ? " unsaved" : "") : colourClass(c)) + '">' + waName(c, un) + '<span class="hide">:</span></p>');
+      else if (photos.length || vreal || link || card === "contact") open += '<p class="hide"><em>' + esc(waPlain(c, un)) + ":</em></p>";
       if (m.fwd && !m.call) inner.push('<p class="fwd"><span class="ic ic-forward">&#8618;</span> Forwarded</p>');
       if (m.replyTo && !card) { var q = waQuote(b, m); if (q) inner.push(q); }
       var lab = showWho ? "" : label;
@@ -869,7 +890,7 @@
         var what = (miss ? "Missed " : "") + (video ? "video call" : "voice call");
         // each part of the call on a line of its own
         inner.push('<div class="call' + (miss ? " missed" : "") + '">', '  <p class="ic ic-wa-' + (video ? "video" : "call") + "-" + (miss ? "missed" : out ? "out" : "in") + '">' + icon + "</p>",
-          "  <p><b>" + what.charAt(0).toUpperCase() + what.slice(1) + "</b>" + callFrom(b.group ? plainName(c, true) : "") + "</p>", '  <p class="length">' + esc(miss ? "Tap to call back" : t(m.callLen)) + "</p>", "</div>");
+          "  <p><b>" + what.charAt(0).toUpperCase() + what.slice(1) + "</b>" + callFrom(b.group ? waPlain(c, un) : "") + "</p>", '  <p class="length">' + esc(miss ? "Tap to call back" : t(m.callLen)) + "</p>", "</div>");
       } else if (card === "contact") {
         var cc = char(m.contact), pf = waPfp(cc);
         inner.push('<p class="wa-contact"><span' + pf.slice(2, -4) + "</span>" + hid(" ") + esc(nameOf(cc)) + "</p>");
@@ -905,7 +926,7 @@
       if (card === "contact") inner.push('<p class="wa-contact-btn">Message</p>');
       var block = [open].concat(ind(inner.join("\n").split("\n"), 1)).concat(["</div>"]);
       if (rows) {
-        block = ['<div class="row' + (first ? "" : " same") + '">'].concat(first ? ["  " + waPfp(c)] : []).concat(ind(block, 1)).concat(["</div>"]);
+        block = ['<div class="row' + (first ? "" : " same") + '">'].concat(first ? ["  " + waPfp(c, un)] : []).concat(ind(block, 1)).concat(["</div>"]);
       }
       body = body.concat(block);
       var r = (m.waReacts || "").trim();
@@ -3378,6 +3399,8 @@
     var sum = alts.map(function (x) { return x.replace(/ \(.*$/, ""); }).concat(accs.length ? [accs.length + (accs.length === 1 ? " account" : " accounts")] : []).concat(nx ? [nx + (nx === 1 ? " extra line" : " extra lines")] : []);
     return { sum: sum.length ? sum.join(", ") : "none", html: '<p class="hint"><b>Make or change these in the <a href="profile-maker.html">Profile Maker</a>, then paste the profile back in here.</b> Whatever is in the profile stays as it is. <a href="building-a-profile.html#alts">More on alts and accounts</a>.</p>' + (L.length ? "<ul class=\"hint\">" + L.join("") + "</ul>" : "") };
   }
+  // a WhatsApp number is only part of a profile's data when there is one, so profiles saved before it read as unchanged
+  function waNumIn(n, o) { if (t(n)) o.wanum = t(n); return o; }
   function profileData(c) {
     var p = c.prof;
     // the app boxes, with a circle colour only where it's ticked on
@@ -3391,17 +3414,17 @@
     // generic alts: alt- and a name, with only what's filled in
     var alts = (p.alts || []).map(function (x) {
       var m = x.mode === "circle" ? "circle" : "pic";
-      return { n: MP.altName(x.n), mode: m, pic: m === "pic" ? x.pic || "" : "", col: m === "circle" && !sameCol(x) ? x.col || "" : "", ini: m === "circle" ? x.ini || "" : "",
+      return waNumIn(x.wanum, { n: MP.altName(x.n), mode: m, pic: m === "pic" ? x.pic || "" : "", col: m === "circle" && !sameCol(x) ? x.col || "" : "", ini: m === "circle" ? x.ini || "" : "",
         name: t(x.name), handle: noAt(x.handle), namecol: x.ncon ? x.namecol : "", namecoldark: x.ncon && x.ncdon ? x.namecoldark : "", pre: x.pre || "",
         email: t(x.email), dccol: x.dccolon ? x.dccol : "", dccoldark: x.dccolon && x.dccoldarkon ? x.dccoldark : "", dctag: t(x.dctag), dctagemoji: t(x.dctag) ? t(x.dctagemoji) : "", dctagpic: t(x.dctagpic), wacol: x.wacol || "", wacoldark: x.wacoldark || "",
-        ticks: altTicksOut(x.ticks), tbsq: triOut(x.tbsq), tbchecks: x.tbchecks || "", apps: altAppsOut(x), flairs: x.flairs || [], lock: x.lock, twlabel: x.twlabel, twlabelicon: x.twlabelicon };
+        ticks: altTicksOut(x.ticks), tbsq: triOut(x.tbsq), tbchecks: x.tbchecks || "", apps: altAppsOut(x), flairs: x.flairs || [], lock: x.lock, twlabel: x.twlabel, twlabelicon: x.twlabelicon });
     });
-    return { name: c.name, slug: c.kind === "new" ? slugOf(c) : p.slug || c.name, pic: p.pic, piccol: p.nopiccol ? "" : p.piccol, initials: p.initials || "", namecol: p.namecol, namecoldark: p.namecoldarkon ? p.namecoldark : "", handle: p.handle,
+    return waNumIn(p.wanum, { name: c.name, slug: c.kind === "new" ? slugOf(c) : p.slug || c.name, pic: p.pic, piccol: p.nopiccol ? "" : p.piccol, initials: p.initials || "", namecol: p.namecol, namecoldark: p.namecoldarkon ? p.namecoldark : "", handle: p.handle,
       email: p.email, apps: apps, dccol: p.dccolon ? p.dccol : "", dccoldark: p.dccolon && p.dccoldarkon ? p.dccoldark : "", dctag: p.dctag || "", dctagemoji: p.dctagemoji || "", dctagpic: p.dctagpic || "", wacol: p.wacolon ? p.wacol || "" : "", wacoldark: p.wacolon && p.wacoldarkon ? p.wacoldark || "" : "", tbsq: p.tbsq, tbchecks: p.tbchecks || "", ticks: p.ticks || {}, flairs: p.flairs || [], lock: p.lock || {}, twlabel: p.twlabel || "", twlabelicon: p.twlabelicon || "", alts: alts, saved: p.saved, extra: p.extra || "",
       // (whether an account's box is folded up isn't part of the profile)
       accounts: (p.accounts || []).map(function (x) { var o = {}; Object.keys(x).forEach(function (k) { if (k !== "open") o[k] = x[k]; }); return o; }),
       // older saved work has one WhatsApp wallpaper (wallcol, wallpic) and no walls
-      walls: p.walls ? wallsData(p.walls) : null, wallcol: p.wallcolon ? p.wallcol : "", wallcolDefault: p.wallcol, wallpic: p.wallpic };
+      walls: p.walls ? wallsData(p.walls) : null, wallcol: p.wallcolon ? p.wallcol : "", wallcolDefault: p.wallcol, wallpic: p.wallpic });
   }
   function wallsData(ws) {
     var o = {};
@@ -3453,7 +3476,10 @@
     "cast.N.pic": "Optional. Replaces their circle and initials. " + PIC,
     "cast.N.alt": ALT,
     "cast.N.land": "Tick this if the picture is wider than it is tall, so it isn't squashed.",
-    "cast.N.num": "Only for WhatsApp. Someone who isn't saved in the phone shows as a phone number instead of a name. Leave it empty otherwise.",
+    "cast.N.num": "Only for WhatsApp, for someone who isn't saved in the phone: it shows with a ~ by their name. Leave it empty otherwise.",
+    "blocks.N.waNoAll": "Shows them as WhatsApp does for someone not in your contacts: ~, their own name and their number. Or tick single messages.",
+    "blocks.N.headNo": "The chat's name becomes their phone number, as WhatsApp does for someone who isn't in your contacts.",
+    "blocks.N.msgs.N.waNo": "Shows the sender as not saved in this phone: ~, their own name and their number. Untick it from the message where they get saved.",
     "cast.N.example": "Pick which profile to use. Your own profiles (added with '+ Add existing profiles') come first, then the skin's examples, marked '(example)'.",
     "ownOnly": "Takes the skin's example profiles, like 'Ilya (example)', out of the 'Which one' lists, so you only pick from the profiles in your profile CSS box.",
     "cast.N.prof.slug": "A short label for this profile that the skin uses to find it. Small letters, numbers and dashes only, no spaces. It's filled in from the name for you.",
@@ -3466,6 +3492,7 @@
     "cast.N.prof.dccoldarkon": "Optional. Tick it for a different Discord name colour in dark mode.",
     "cast.N.prof.handle": "Their username on apps like Instagram and Tumblr, without the @.",
     "cast.N.prof.extra": "Your own CSS for this profile, written at the end of it as it is. Lines from a pasted profile that the boxes can't show are kept here.",
+    "cast.N.prof.wanum": "Shows in WhatsApp when a chat displays them as unsaved. Make one up: it doesn't have to be real.",
     "cast.N.prof.email": "Their email address, for the email apps. It doesn't have to be real.",
     "cast.N.prof.saved.N.as": "What they're saved as on someone's phone, like 'Mum'. Pick whose phone first. For someone new, pick 'New person', type a name, press 'Add them'.",
     "cast.N.prof.accounts.N.acc": "A short label for the extra account, like 'burner'. Small letters and dashes only. Then pick the app and fill in only what's different.",
@@ -4282,6 +4309,7 @@
       h.push(field(Q + ".initials", "Initials in the circle", { ph: "HP", cls: "fb-time" }));
       h.push('<div class="fb-grid"><div>' + field(Q + ".handle", "Handle", { ph: "no @" }) + "</div><div>" +
         field(Q + ".email", "Email address") + "</div></div>");
+      h.push(field(Q + ".wanum", "WhatsApp phone number", { ph: "+1 613 555 0142" }));
       h.push('<p class="hint">You can make some more detailed edits to profiles below. To make/edit a full profile and see every available setting, use the full <a href="profile-maker.html">Profile Maker</a></p>');
       // the four parts below are behind one More Settings button, closed at first
       h.push('<details class="fb-moreset"' + (c.moreSet ? " open" : "") + ' data-open="' + P + '.moreSet"><summary>More Settings</summary>' +
@@ -4553,6 +4581,8 @@
       body: function () { return replyField(b, P, mi) + (imsg && m.replyTo ? '<div class="fb-row">' + field(P + ".noReplyLine", "'Replied' line above it", { type: "check", inv: true }) + field(P + ".replyLine", "", { ph: me ? "You replied" : nameOf(char(m.from)) + " replied" }) + "</div>" +
         field(P + ".noThread", "Curved line from the quote to the reply", { type: "check", inv: true }) : ""); } });
     if (wa) KS.push({ k: "fwd", label: "Forwarded", at: "above", plain: "fwd" });
+    // someone the phone hasn't saved: a one-off with a number typed has always shown it, so their tick starts on
+    if (wa && b.group && m.from !== b.pov && char(m.from)) KS.push({ k: "waNo", at: "above", inline: waNoTick(b, bi, mi, m, char(m.from), P) });
     if (imsg) KS.push({ k: "sms", label: "Green SMS bubble", at: "in", plain: "sms" });
     if (wa) KS.push({ k: "big", label: "Large emoji", at: "in", plain: "big" });
 
@@ -4671,7 +4701,8 @@
     var side = noteRow(m) ? " sys" : m.from === b.pov ? " out" : "";
     h.push('<li class="fb-msg' + side + '">');
     h.push('<div class="fb-row">' + field(P + ".from", "", { aria: "Who it's from", type: "select", re: true, help: noteRow(m) ? m.from : "", options: speakerOptions(b) }));
-    if (m.from === "typing" || m.from === "dcjoin") { typer(b, m); h.push(field(P + ".by", "", { aria: "Who", type: "select", re: true, options: S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov && !dc ? " (phone owner)" : "")]; }) })); if (m.from === "typing") h.push(field(P + ".anim", "Animated dots", { type: "check", re: true }) + (m.anim ? field(P + ".animCol", "", { aria: "Dot colour", type: "select", options: ANIM_COLS }) : "")); }
+    if (m.from === "typing" || m.from === "dcjoin") { typer(b, m); h.push(field(P + ".by", "", { aria: "Who", type: "select", re: true, options: S.cast.map(function (c) { return [c.id, nameOf(c) + (c.id === b.pov && !dc ? " (phone owner)" : "")]; }) })); if (m.from === "typing" && wa && b.group && m.by !== b.pov) h.push(waNoTick(b, bi, mi, m, char(m.by), P));
+      if (m.from === "typing") h.push(field(P + ".anim", "Animated dots", { type: "check", re: true }) + (m.anim ? field(P + ".animCol", "", { aria: "Dot colour", type: "select", options: ANIM_COLS }) : "")); }
     var mty = msgType(b, bi, mi, m);
     if (mty && !mty.caption && !t(m.text)) h.push('<span class="hint fb-type">' + mty.label + "</span>");
     else if (m.from !== "typing") h.push((mty && mty.caption ? '<div class="fb-textcol">' : "") + field(P + ".text", "", { ph: m.from === "sys" ? (dc ? "October 2, 2022" : "Today 11:48 PM") : m.from === "dcnew" ? "(a date, if you like)" : m.from === "dcrenamed" ? "PoseyRosey changed the group name: **Car of Doom**. <<Edit group>>" : m.from === "dccall" ? (m.missed ? "Missed call from irozanov" : "Call Ended") : m.from === "dcjoin" ? "Welcome, " + (char(m.by) ? dcPlain(char(m.by)) : "") + ". We hope you brought pizza." : mty && mty.caption ? "Caption (optional)" : m.photos.length || m.link ? "(no text, open extras for more)" : "Message", cls: "fb-text" }) +
@@ -5181,6 +5212,14 @@
     var open = b[key] !== undefined ? b[key] : !!used;
     return '<details class="fb-group"' + (open ? " open" : "") + ' data-open="' + P + "." + key + '"><summary>' + title + "</summary>" + body + "</details>";
   }
+  // the "Display as unsaved" tick on a message: it shows what's written now, and a click turns it over
+  function waNoTick(b, bi, mi, m, c, P) {
+    return '<span class="tut-row"><label class="ck"><input type="checkbox" data-act="wa-no:' + bi + ":" + mi + '"' + (waNoM(b, m, c) ? " checked" : "") + "> Display as unsaved</label>" + help(P + ".waNo") + "</span>";
+  }
+  // a note when a number is asked for and that person has none yet, saying where it goes
+  function waNoNeed(c) {
+    return '<p class="hint">' + esc(nameOf(c)) + " has no phone number yet. " + btn("cast-show:" + S.cast.indexOf(c), "Add it in " + esc(nameOf(c)) + "'s Cast card") + "</p>";
+  }
   function chatSettings(b, i) {
     var P = "blocks." + i, h = [], wa = b.type === "wa", dm = b.type === "twdm", ig = b.type === "igdm", fbm = b.type === "fbm";
     h.push("<details" + (b.open ? " open" : "") + ' data-open="' + P + '.open"><summary>Chat settings</summary>');
@@ -5189,12 +5228,26 @@
     h.push("<div>" + field(P + ".pov", "Whose phone is it?", { type: "select", re: true, options: castOptions() }) + "</div>");
     h.push("<div>" + field(P + ".group", "Group chat", { type: "check", re: true }) + "</div>");
     h.push("</div>");
-    // a WhatsApp group shows a number by the name of anyone not saved in the phone: it's typed in their Cast card
+    // WhatsApp, someone not saved in the phone: "~", their own name and their number. Per message, or here for everything they send
     if (wa && b.group) {
-      var unsaved = -1;
-      b.msgs.some(function (m) { var k = S.cast.indexOf(char(m.from)); if (k >= 0 && S.cast[k].kind === "oneoff" && S.cast[k].id !== b.pov) { unsaved = k; return true; } return false; });
-      h.push('<p class="hint">Someone not saved in this phone shows with their number. Type it in their Cast card (one-offs only). ' +
-        (unsaved >= 0 ? btn("cast-show:" + unsaved, "Open " + esc(nameOf(S.cast[unsaved])) + "'s card") : "") + "</p>");
+      var ppl = others(b).map(char).filter(Boolean);
+      b.msgs.forEach(function (m) { var tc = m.from === "typing" && char(m.by); if (tc && tc.id !== b.pov && ppl.indexOf(tc) < 0) ppl.push(tc); });
+      if (ppl.length) {
+        var need = [];
+        h.push('<p class="fb-lab">Display as unsaved' + help(P + ".waNoAll") + "</p>" + '<div class="fb-row">' + ppl.map(function (c) {
+          var mine = b.msgs.filter(function (m) { return m.from === c.id || m.from === "typing" && m.by === c.id; });
+          var said = mine.filter(function (m) { return m.from !== "typing"; }); if (said.length) mine = said; // the dots follow, they don't decide
+          var on = mine.length && mine.every(function (m) { return waNoM(b, m, c); }), some = mine.some(function (m) { return waNoM(b, m, c); });
+          if (some && !waNumOf(c)) need.push(c);
+          return '<label class="ck"><input type="checkbox" data-act="wa-no-all:' + i + ":" + S.cast.indexOf(c) + '"' + (on ? " checked" : "") + "> " + esc(nameOf(c)) + (some && !on ? ' <span class="hint">(some)</span>' : "") + "</label>";
+        }).join(" ") + "</div>");
+        need.forEach(function (c) { h.push(waNoNeed(c)); });
+      }
+    }
+    if (wa && !b.group && b.header === "bar") {
+      h.push(field(P + ".headNo", "Display as unsaved", { type: "check", re: true }));
+      var hc = char(others(b)[0]);
+      if (b.headNo && hc && !waNumOf(hc)) h.push(waNoNeed(hc));
     }
     if (b.povCls === undefined) b.povCls = true;
     if (isProfile(char(b.pov))) h.push(field(P + ".povCls", "Use the names and pictures saved on this phone (from the profiles)", { type: "check" }));
@@ -6532,10 +6585,12 @@
   // a one-off already in the cast, reused by name (on the second try at a chat, only one made while reading it)
   function reusable(x) { return x.kind === "oneoff" && (!ownLooks || fresh.indexOf(x.id) >= 0); }
   // a WhatsApp group name: a profile, or typed (with "~ " and a phone number for someone not saved)
+  // waWho.u says if the name line was an unsaved one ("~" and a number)
   function waWho(p) {
-    if (p.querySelector("span.name[class*=pfp-]")) return personIn(p);
+    if (p.querySelector("span.name[class*=pfp-]")) { waWho.u = p.classList.contains("unsaved"); return personIn(p); }
     var c = p.cloneNode(true), num = c.querySelector(".wa-no");
     c.querySelectorAll(".hide, .wa-no").forEach(function (x) { x.remove(); });
+    waWho.u = !!num || /^~ /.test(words(c));
     var name = words(c).replace(/^~ /, ""), who = S.cast.filter(function (x) { return reusable(x) && nameOf(x) === name; })[0] || freshChar(name);
     if (num && fresh.indexOf(who.id) >= 0) who.num = words(num);
     looks(who, p);
@@ -6552,8 +6607,13 @@
     if (is(ks[k], "p.mob-header") && ks[k].querySelector(":scope > span.chat-name")) {
       bar = ks[k++]; b.header = "bar"; b.headPic = !!bar.querySelector(":scope > span.avatar");
       var hk = kids(bar), tt = bar.querySelector(":scope > span.chat-name"), hi = hk.indexOf(tt);
-      b.title = tt.querySelector("span.name") ? "" : tt.textContent;
+      b.headNo = bar.classList.contains("unsaved");
+      var hno = b.headNo ? tt.querySelector("span.wa-no") : null; if (b.headNo && !hno) no();
+      b.title = tt.querySelector("span.name") || hno ? "" : tt.textContent;
       b.sub = is(hk[hi + 1], "span.hide") && is(hk[hi + 2], "span:not([class])") ? hk[hi + 2].textContent : "";
+      // unsaved: no name anywhere in the header, so a profile is found from its picture or number
+      var hsl = b.headNo && bar.querySelector("[class*=pfp-]");
+      if (hsl) hsl = personBySlug(hsl.className.match(/pfp-([a-z0-9-]+)/)[1]);
     } else if (is(ks[k], "p.mob-header")) { b.header = "simple"; headBack(b, ks[k++]); }
     else b.header = "none";
     var body = ks[k++]; if (!is(body, "div.mob-body")) no();
@@ -6562,7 +6622,7 @@
     if (is(ks[k], "p.footer")) { var ph = ks[k].querySelector(".wa-placeholder"), wb = ks[k++].querySelector(".msgbar"); if (!ph) no(); b.bar = ph.classList.contains("typed") || wb && wb.classList.contains("typed") ? "typed" : "empty";
       if (b.bar === "typed") { var pn = inl(ph); if (is(pn[pn.length - 1], "span.cursor")) { b.cursor = true; pn.pop(); } b.barText = textBack(pn); } }
     if (ks[k]) no();
-    var m = null, lastIn = null, rowless = false;
+    var m = null, lastIn = null, rowless = false, runWho = "", runU = false;
     // the phone's owner, from the first of their messages with a name, for any before it with none (like a call)
     var firstOut = body.querySelector(".msg.out .hide em");
     if (firstOut && !char(b.pov)) owner(b, firstOut.textContent.replace(/:$/, ""));
@@ -6582,24 +6642,24 @@
         n = rk[0];
         if (is(n, "p.msg.typing-indicator")) {
           var rem = n.querySelector("span.hide em"); if (!rem || n.classList.contains("out")) no();
-          var rby = personByName(rem.textContent, true); if (!rby) no(); looks(rby, rowPfp);
-          b.msgs.push(m = newMsg("typing", "")); m.by = rby.id; m.anim = n.classList.contains("animated"); if (m.anim) m.animCol = animColBack(n); return;
+          var rby = personByName(rem.textContent.replace(/^~ /, ""), true); if (!rby) no(); looks(rby, rowPfp);
+          b.msgs.push(m = newMsg("typing", "")); m.by = rby.id; m._u = /^~ /.test(rem.textContent); m.anim = n.classList.contains("animated"); if (m.anim) m.animCol = animColBack(n); return;
         }
       } else if (is(n, "div.msg.in") && (n.querySelector("p.who") || b.group)) rowless = true;
       else if (is(n, "p.msg.typing-indicator")) {
         var tem = n.querySelector("span.hide em"), tout = n.classList.contains("out"); if (!tem) no();
-        var tby = tout ? owner(b, tem.textContent) : personByName(tem.textContent, true); if (!tby) no();
-        b.msgs.push(m = newMsg("typing", "")); m.by = tby.id; m.anim = n.classList.contains("animated"); if (m.anim) m.animCol = animColBack(n); return;
+        var tby = tout ? owner(b, tem.textContent) : personByName(tem.textContent.replace(/^~ /, ""), true); if (!tby) no();
+        b.msgs.push(m = newMsg("typing", "")); m.by = tby.id; if (!tout) m._u = /^~ /.test(tem.textContent); m.anim = n.classList.contains("animated"); if (m.anim) m.animCol = animColBack(n); return;
       }
       if (!is(n, "div.msg")) no();
       var out = n.classList.contains("out"); if (!out && !n.classList.contains("in")) no();
       var tailCls = n.classList.contains("tail"), ns = kids(n), who = null, name = "";
-      if (is(ns[0], "p.who")) { who = waWho(ns.shift()); b.group = true; looks(who, rowPfp); }
+      if (is(ns[0], "p.who")) { who = waWho(ns.shift()); b.group = true; looks(who, rowPfp); runWho = who.id; runU = waWho.u; }
       if (n.classList.contains("typing-indicator")) {
         var em = n.querySelector(".hide em");
-        var by = out ? owner(b, em ? em.textContent : "") : who || (em && personByName(em.textContent, true));
+        var by = out ? owner(b, em ? em.textContent : "") : who || (em && personByName(em.textContent.replace(/^~ /, ""), true));
         if (!by) no();
-        b.msgs.push(m = newMsg("typing", "")); m.by = by.id; m.anim = n.classList.contains("animated"); if (m.anim) m.animCol = animColBack(n); return;
+        b.msgs.push(m = newMsg("typing", "")); m.by = by.id; if (!out && em) m._u = /^~ /.test(em.textContent); m.anim = n.classList.contains("animated"); if (m.anim) m.animCol = animColBack(n); return;
       }
       if (is(ns[0], "p.hide")) name = ns.shift().textContent.replace(/:$/, "");
       m = newMsg("", "");
@@ -6665,9 +6725,9 @@
       } else m.tick = "";
       if (ns.length) no();
       // who sent it
-      var from = out ? owner(b, name) : who || (name ? personByName(name.replace(/^~ /, ""), true) : lastIn || (!b.group && b.title ? personByName(b.title, true) : null));
+      var from = out ? owner(b, name) : who || (name ? personByName(name.replace(/^~ /, ""), true) : lastIn || (!b.group && hsl ? hsl : !b.group && b.title ? personByName(b.title, true) : null));
       if (!from) no();
-      if (!out) { looks(from, rowPfp); lastIn = from; }
+      if (!out) { looks(from, rowPfp); lastIn = from; if (runWho === from.id) m._u = runU; }
       m.from = from.id; m.tailCls = tailCls;
       if (quote) {
         var qb = quote.querySelector("b"), qw = quote.cloneNode(true); qw.querySelectorAll(".hide, b, .photo").forEach(function (x) { x.remove(); });
@@ -6686,14 +6746,30 @@
         if (q) { m.replyTo = q.id; if (!qkey && imsgThumb(q)) m.qPlain = true; }
         else {
           // a quote of nothing in the chat: a message from before it starts, its words only
-          var qn = qb ? qb.innerHTML : "", qc = qyou ? { id: "@you" } : S.cast.filter(function (c) { return c.id !== b.pov && waName(c) === qn; })[0]; // "You" is found at the end
+          var qn = qb ? qb.innerHTML : "", qun = false, qc = qyou ? { id: "@you" } : S.cast.filter(function (c) {
+            if (c.id === b.pov) return false;
+            if (waName(c, false) === qn) return true;
+            if (waName(c, true) === qn || isProfile(c) && "~ " + waOwnSpan(c) === qn) { qun = true; return true; }
+            return false;
+          })[0]; // "You" is found at the end
           if (qkey || !qc || !qtext) no();
           m.replyTo = "ext"; m.qWho = qc.id; m.qText = qtext;
+          if (!qyou && b.group && qun !== waNoDef(qc)) m.qNo = qun;
         }
       }
       b.msgs.push(m);
     });
     b.msgs.forEach(function (x) { if (x.qWho === "@you") { if (!char(b.pov)) no(); x.qWho = b.pov; } });
+    // saved or unsaved, kept only where it isn't the usual for that person
+    b.msgs.forEach(function (x) {
+      if (x._u === undefined) return;
+      var xc = char(x.from === "typing" ? x.by : x.from);
+      if (b.group && xc && x._u !== waNoStart(x, xc)) x.waNo = x._u;
+      delete x._u;
+    });
+    // one to one, unsaved: a one-off's number is the header's
+    if (b.headNo && !b.group) { var ho = others(b)[0]; if (ho && !isProfile(ho) && !t(ho.num) && fresh.indexOf(ho.id) >= 0) ho.num = hno.textContent; }
+    else if (b.headNo) no();
     if (rowless) b.pics = false;
     // the picture at the top: the group's, or the other person's
     if (bar && b.headPic !== false) {
@@ -9415,6 +9491,8 @@
     // (and a padlock or grey line typed on a post whose profile draws its own: the profile's is the one kept)
     if (/^(tw|ig)/.test(b.type)) x = dupOff(x);
     // (the hidden name on the typing dots used to be the profile's own name, where it's now the one the phone's owner has them saved as)
+    // WhatsApp: a profile's number is the profile's, so pasted HTML with another (or none) still reads
+    if (b.type === "wa") x = x.replace(/(<span class="wa-no pfp-[^"]*"><span class="hide">)[^<]*(<\/span>)/g, "$1$2");
     if (b.type === "imsg" || b.type === "wa") x = x.replace(/<span class="hide"><em>[^<]*<\/em> is typing\.\.\.<\/span>/g, '<span class="hide"><em></em> is typing...</span>');
     // (and Reddit's hidden "replying to" line, which repeats the name of the comment above)
     if (isRd(b)) x = x.replace(/<span class="hide">, replying to [^<]*<\/span>/g, '<span class="hide">, replying to </span>');
@@ -10004,9 +10082,15 @@
     var b = S.blocks[n[0]], m = b && b.msgs ? b.msgs[n[1]] : null;
     switch (act) {
       case "cast-add": S.cast.push(newChar("")); break;
+      // WhatsApp: saved or unsaved for everything one person sends in this chat
+      case "wa-no-all": var wc = S.cast[n[1]]; if (!b || !wc) return;
+        var wm = b.msgs.filter(function (x) { return x.from === wc.id || x.from === "typing" && x.by === wc.id; }), ws = wm.filter(function (x) { return x.from !== "typing"; }), won = wm.length && (ws.length ? ws : wm).every(function (x) { return waNoM(b, x, wc); });
+        wm.forEach(function (x) { if (!won === waNoStart(x, wc)) delete x.waNo; else x.waNo = !won; }); break;
+      case "wa-no": var nc = m && char(m.from === "typing" ? m.by : m.from); if (!nc) return;
+        var nv = !waNoM(b, m, nc); if (nv === waNoStart(m, nc)) delete m.waNo; else m.waNo = nv; break;
       // from a chat: open someone's Cast card and go to its WhatsApp number box
       case "cast-show": if (!S.cast[n[0]]) return; S.cast[n[0]].open = true;
-        setTimeout(function () { var cd = $("fb-cast").querySelectorAll("details.fb-card")[n[0]], bx = cd && cd.querySelector('[data-bind$=".num"]'); if (cd) cd.scrollIntoView({ block: "center" }); if (bx) bx.focus(); }, 50);
+        setTimeout(function () { var cd = $("fb-cast").querySelectorAll("details.fb-card")[n[0]], bx = cd && cd.querySelector('[data-bind$=".num"], [data-bind$=".prof.wanum"]'); if (cd) cd.scrollIntoView({ block: "center" }); if (bx) bx.focus(); }, 50);
         break;
       case "paste-show": $("fb-paste-box").hidden = false; $("fb-paste").focus(); return;
       case "paste-hide": $("fb-paste-box").hidden = true; return;
