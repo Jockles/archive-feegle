@@ -1033,7 +1033,7 @@
 
 <h4>Footer</h4>
 
-<p>The row of buttons along the bottom is <code>nav</code>. It goes after the <code>app-screen</code>, so it stays put while the posts scroll. Put <code>on</code> on the page you're on:</p>
+<p>The row of buttons along the bottom is <code>nav</code>. It goes after the <code>app-screen</code>, so it stays put while the posts scroll. Put <code>on</code> on the page that's showing:</p>
 
 <div class="tb-feed app">
   <p class="nav">
@@ -1145,7 +1145,7 @@
   &lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p><code>who</code> holds the name in <code>&lt;b&gt;</code>, <code>detail</code> is the grey line under it, and <code>menu</code> is the three dots, an <code>ic-more</code> icon like the menus in the other apps. Keep them in this order: picture, dots, then name.</p>
+<p><code>who</code> holds the name in <code>&lt;b&gt;</code>, <code>detail</code> is the grey line under it, and <code>menu</code> is the three dots, an <code>ic-more</code> icon. Keep them in this order: picture, dots, then name.</p>
 
 <details>
 <summary>How it works: why the dots come before the name</summary>
@@ -1312,6 +1312,8 @@
 </div>
 
 <pre><code>#workskin .tb .handle.pfp-luca.acc-art::after { background-image: url(https://images.squidge.org/images/2026/11/16/tb-checks-6.png); padding-right: 5.75em; }</code></pre>
+
+<p>Where a line like this goes in a profile, and everything else one can hold for this app, is in <a href="building-a-profile.html#app-settings">Settings that are app-specific</a> in Building a Profile.</p>
 
 <p>Swap <code>pfp-luca.acc-art</code> for your character's profile (and their <code>acc-</code> name, if it's for another of their blogs), and put the line at the end of their profile. An extra account without its own line gets the main blog's checkmarks.</p>
 
@@ -1989,7 +1991,7 @@
 
 <h4>Notes Along the Bottom</h4>
 
-<p>The bottom row is <code>stats</code>, after <code>text</code> and the tags. Each button and its count is a <code>stat</code> paragraph, the same as on a tweet or an Instagram post: the button, the number, then a <code>hide</code> span saying what the number is, for readers with the work skin switched off:</p>
+<p>The bottom row is <code>stats</code>, after <code>text</code> and the tags. Each button and its count is a <code>stat</code> paragraph: the button, the number, then a <code>hide</code> span saying what the number is, for readers with the work skin switched off:</p>
 
 <div class="mob tb post">
   <div class="stats">
@@ -2504,6 +2506,8 @@
 <p>For a character with a profile, add one line to their profile instead, and their picture is square everywhere. Luca's art blog has one:</p>
 
 <pre><code>#workskin .tb .pfp.pfp-luca.acc-art { border-radius: 15%; }</code></pre>
+
+<p>Where a line like this goes in a profile, and everything else one can hold for this app, is in <a href="building-a-profile.html#app-settings">Settings that are app-specific</a> in Building a Profile.</p>
 
 <div class="mob tb post">
   <div class="text">

@@ -28,7 +28,7 @@
 #workskin .tw .time,#workskin .tw-reply .time{flex:none;margin-left:0.25em;color:#536471}
 /* account label */
 #workskin .tw .tw-account-label,#workskin .tw-reply .tw-account-label,#workskin .tw .label,#workskin .tw-reply .label{position:absolute;top:1.3em;left:40px;right:0;margin-left:0.55em;overflow:hidden;text-overflow:ellipsis;color:#536471}
-#workskin .tw .tw-account-label .ic,#workskin .tw-reply .tw-account-label .ic{margin-right:0.2em}
+#workskin .tw .tw-account-label .ic,#workskin .tw-reply .tw-account-label .ic,#workskin .tw .label .ic,#workskin .tw-reply .label .ic{margin-right:0.2em}
 /* ACCOUNT LABEL FROM A PROFILE */
 #workskin .tw .label::after,#workskin .tw-reply .label::after{padding-left:1.2em;background-image:url(https://images.squidge.org/images/2026/11/17/tw-fan-mask.png);background-repeat:no-repeat;background-position:left center;background-size:1em 1em}
 /* the top of an opened tweet */

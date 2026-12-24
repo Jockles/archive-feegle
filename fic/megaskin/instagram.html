@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 15: Instagram | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=f3c54e26" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=0d6d1190" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -94,7 +94,7 @@
     <ul>
       <li><a href="#s15-5-1">15.5.1 Account Line</a></li>
       <li><a href="#s15-5-2">15.5.2 A Collab Post</a></li>
-      <li><a href="#s15-5-3">15.5.3 An Account You Don't Follow</a></li>
+      <li><a href="#s15-5-3">15.5.3 An Account the POV Character Doesn't Follow</a></li>
       <li><a href="#s15-5-4">15.5.4 A Private Account</a></li>
       <li><a href="#s15-5-5">15.5.5 Profile Picture and Stories Ring</a></li>
       <li><a href="#s15-5-6">15.5.6 Uploading a Profile Pic</a></li>
@@ -948,7 +948,7 @@
 
 <h4 id="s15-2-2">15.2.2 Posts in the Feed</h4>
 
-<p>Each post is its own <code>&lt;div class=&quot;mob ig post&quot;&gt;</code> inside the feed, with the same theme as the feed. Put as many as you like one after another. In the example feed, Scott's post has its like and save already switched on (see <a href="instagram.html#s15-3-2">Clickable Like and Save Buttons</a>, below), and Hayden's is from an account Ilya doesn't follow (see <a href="instagram.html#s15-5-3">An Account You Don't Follow</a>, below). Leave out the parts you don't need, like the "Liked by" faces or the comments, to keep the feed quick to scroll.</p>
+<p>Each post is its own <code>&lt;div class=&quot;mob ig post&quot;&gt;</code> inside the feed, with the same theme as the feed. Put as many as you like one after another. In the example feed, Scott's post has its like and save already switched on (see <a href="instagram.html#s15-3-2">Clickable Like and Save Buttons</a>, below), and Hayden's is from an account Ilya doesn't follow (see <a href="instagram.html#s15-5-3">An Account the POV Character Doesn't Follow</a>, below). Leave out the parts you don't need, like the "Liked by" faces or the comments, to keep the feed quick to scroll.</p>
 
 <h4 id="s15-2-3">15.2.3 Footer</h4>
 
@@ -994,7 +994,7 @@
 
 <h4 id="s15-3-1">15.3.1 Buttons With Counts</h4>
 
-<p>The row of buttons is a <code>div</code> with <code>stats</code>, and each button is its own paragraph with <code>stat</code>. The picture comes first, in an <code>ic</code> span (<code>ic-heart</code>, <code>ic-comment</code>, <code>ic-repost</code>, <code>ic-share</code>), and the number is typed straight after it, the same as on a tweet. After each number is a <code>hide</code> span with a word in it, like <code>&lt;span class=&quot;hide&quot;&gt; comments&lt;/span&gt;</code>, so readers with the work skin off get "2 comments" rather than a number on its own. The share button has no number, just a hidden "Share". Leave a button out if you don't want it on the post:</p>
+<p>The row of buttons is a <code>div</code> with <code>stats</code>, and each button is its own paragraph with <code>stat</code>. The picture comes first, in an <code>ic</code> span (<code>ic-heart</code>, <code>ic-comment</code>, <code>ic-repost</code>, <code>ic-share</code>), and the number is typed straight after it. After each number is a <code>hide</code> span with a word in it, like <code>&lt;span class=&quot;hide&quot;&gt; comments&lt;/span&gt;</code>, so readers with the work skin off get "2 comments" rather than a number on its own. The share button has no number, just a hidden "Share". Leave a button out if you don't want it on the post:</p>
 
 <div class="ig-feed app">
   <div class="app-screen">
@@ -1693,7 +1693,7 @@
   &lt;/div&gt;
 &lt;/details&gt;</code></pre>
 
-<p>There's only one list for each post. On a carousel, put the <code>ig-tagged</code> block straight after the whole carousel and list everyone tagged in any of the photos. The list stays the same whichever photo you're on.</p>
+<p>There's only one list for each post. On a carousel, put the <code>ig-tagged</code> block straight after the whole carousel and list everyone tagged in any of the photos. The list stays the same whichever photo is showing.</p>
 
 <h5 id="s15-4-5-2">15.4.5.2 A Person in the List</h5>
 
@@ -1708,7 +1708,7 @@
   &lt;span class="ig-person-name"&gt;Yuna Hollander&lt;/span&gt;
 &lt;/p&gt;</code></pre>
 
-<p><code>ig-following</code> is a grey "Following" button, and <code>ig-following blue</code> is a blue "Follow" button for someone you don't follow. Leave the button off for the account whose phone it is, like Ilya's here, because you can't follow yourself. For someone without a profile, put their initials and a colour in the <code>avatar</code> and type their username in the <code>who</code>:</p>
+<p><code>ig-following</code> is a grey "Following" button, and <code>ig-following blue</code> is a blue "Follow" button for someone the POV character doesn't follow. Leave the button off for the POV character's own account, like Ilya's here, because nobody can follow themselves. For someone without a profile, put their initials and a colour in the <code>avatar</code> and type their username in the <code>who</code>:</p>
 
 <pre><code>&lt;p class="ig-person"&gt;
   &lt;span class="ig-following blue"&gt;Follow&lt;/span&gt;
@@ -1778,6 +1778,8 @@
 
 <pre><code>#workskin .ig .who .handle.pfp-ilya::after, #workskin .igdm .chat-name .handle.pfp-ilya::after { background-image: url(https://images.squidge.org/images/2026/11/15/verified-blue.png); padding-right: 1.3em; }
 #workskin .ig .who .handle.pfp-ilya.acc-shanewife::after, #workskin .igdm .chat-name .handle.pfp-ilya.acc-shanewife::after { background-image: none; padding-right: 0; }</code></pre>
+
+<p>Where a line like this goes in a profile, and everything else one can hold for this app, is in <a href="building-a-profile.html#app-settings">Settings that are app-specific</a> in Building a Profile.</p>
 
 <p>Use the span or the profile line, not both, or the account gets two ticks.</p>
 
@@ -1864,7 +1866,7 @@
 
 </details>
 
-<h4 id="s15-5-3">15.5.3 An Account You Don't Follow</h4>
+<h4 id="s15-5-3">15.5.3 An Account the POV Character Doesn't Follow</h4>
 
 <p>When the feed suggests a post from an account the POV character doesn't follow, the top line gets a follow button. Put the menu first, then the follow button (<code>follow btn</code>, the same <code>follow</code> as the blue Follow link, with <code>btn</code> added), then the rest of the line as usual:</p>
 
@@ -1956,6 +1958,8 @@
 <p>The padlock can come from a character's profile too, with no extra HTML, so you only set it up once and it shows on every post from that account. One line in the profile puts it straight after the handle, in posts and in the <code>chat-name</code> of Instagram DMs:</p>
 
 <pre><code>#workskin .ig .who:has(&gt; .handle.pfp-rose)::after, #workskin .igdm .chat-name:has(&gt; .handle.pfp-rose)::after { content: ""; }</code></pre>
+
+<p>Where a line like this goes in a profile, and everything else one can hold for this app, is in <a href="building-a-profile.html#app-settings">Settings that are app-specific</a> in Building a Profile.</p>
 
 <p>It's only a picture, so for readers with the work skin off, add it to the hidden handle: <code>&lt;span class="hide"&gt;rosie.after.dark (private account)&lt;/span&gt;</code>.</p>
 
@@ -3000,7 +3004,7 @@
 
 <h4 id="s15-6-6">15.6.6 Simple Messages</h4>
 
-<p>Messages are <code>msg in</code> and <code>msg out</code> paragraphs again. Messages the point of view (POV) character sends are purple, and messages they get are grey:</p>
+<p>Messages are <code>msg in</code> and <code>msg out</code> paragraphs. Messages the point of view (POV) character sends are purple, and messages they get are grey:</p>
 
 <div class="mob igdm">
   <div class="mob-body">
@@ -3034,7 +3038,7 @@
 
 <h4 id="s15-6-7">15.6.7 Shared Posts and Reels</h4>
 
-<p>When someone sends a post, a reel or a story into the chat, show it with <code>igdm-shared</code>, which makes an outlined box. It goes on the left. Add <code>me</code> when the phone's owner shared it, and it goes on the right. It gets the hidden label too, so readers with the work skin off know who shared it:</p>
+<p>When someone sends a post, a reel or a story into the chat, show it with <code>igdm-shared</code>, which makes an outlined box. It goes on the left. Add <code>me</code> when the POV character shared it, and it goes on the right. It gets the hidden label too, so readers with the work skin off know who shared it:</p>
 
 <div class="mob igdm">
   <div class="mob-body">
@@ -3575,7 +3579,7 @@
 &lt;p class="quote in me"&gt;&lt;span class="hide"&gt;[Replying to Ilya: &lt;/span&gt;what time on saturday, солнышко?&lt;span class="hide"&gt;]&lt;/span&gt;&lt;/p&gt;
 &lt;p class="msg in"&gt;&lt;span class="hide"&gt;&lt;em&gt;Shane:&lt;/em&gt; &lt;/span&gt;7. don't be late. Rose notices&lt;/p&gt;</code></pre>
 
-<p>The line is <code>reply</code> and the faded message is <code>quote</code>. Give them both the same <code>in</code> or <code>out</code> as the reply. Add <code>me</code> to the quote when the message being replied to is yours, so it fades from purple instead of grey. The wording in the app goes like this:</p>
+<p>The line is <code>reply</code> and the faded message is <code>quote</code>. Give them both the same <code>in</code> or <code>out</code> as the reply. Add <code>me</code> to the quote when the message being replied to is the POV character's, so it fades from purple instead of grey. The wording in the app goes like this:</p>
 
 <ul>
   <li>Someone replies to the POV character: "Shane replied to you"</li>
@@ -3683,7 +3687,7 @@
 
 <h4 id="s15-6-16">15.6.16 Seen Status</h4>
 
-<p>The little "Seen" or "Sent" line under your last message is <code>status</code>, like the status line in iMessage:</p>
+<p>The little "Seen" or "Sent" line under the POV character's last message is <code>status</code>:</p>
 
 <div class="mob igdm">
   <div class="mob-body">
@@ -3966,7 +3970,7 @@
 
 <h4 id="s15-6-20">15.6.20 Wallpapers</h4>
 
-<p>Instagram lets people pick a background for a chat. Add a <code>bg-</code> word to the chat's top line, like <code>&lt;div class=&quot;mob igdm bg-beige&quot;&gt;</code>. The DM at the top of this section uses <code>bg-blush</code>. They're the same wallpapers as WhatsApp's, so one word works in iMessage, WhatsApp, Twitter/X DMs and Instagram DMs:</p>
+<p>Instagram lets people pick a background for a chat. Add a <code>bg-</code> word to the chat's top line, like <code>&lt;div class=&quot;mob igdm bg-beige&quot;&gt;</code>. The DM at the top of this section uses <code>bg-blush</code>. They're the core's wallpapers, so one word works in every chat app that has them:</p>
 
 <div class="mob igdm bg-beige">
   <div class="mob-body">
@@ -3992,7 +3996,7 @@
 
 <p><strong>Note:</strong> a wallpaper covers the light or dark theme's background, so pick a pale one for <code>theme-light</code> and a dark one for <code>theme-dark</code>. The bubbles and text keep their theme colours on top of it.</p>
 
-<p>A phone owner's wallpaper from their profile (see <a href="core.html#character-profiles">Character Profiles</a>) works here too: add <code>#workskin .mob.igdm.pov-yuna</code> to the start of their wallpaper line, with a comma after it.</p>
+<p>The POV character's wallpaper from their profile (see <a href="core.html#character-profiles">Character Profiles</a>) works here too: add <code>#workskin .mob.igdm.pov-yuna</code> to the start of their wallpaper line, with a comma after it.</p>
 
 <p>For a picture you only want behind one chat, put <code>&lt;p class=&quot;chat-wall&quot;&gt;&lt;img src=&quot;LINK&quot; alt=&quot;&quot;&gt;&lt;/p&gt;</code> as the very first thing in the chat, before the header. It needs no CSS of your own, and the small grey words get their boxes on it too.</p>
 

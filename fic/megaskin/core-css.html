@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 3: The Core CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=f3c54e26" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=0d6d1190" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -1393,7 +1393,7 @@
 <details>
 <summary>How it works: why every wallpaper starts with div.mob</summary>
 
-<p>The <code>div.mob</code> at the start makes a wallpaper stronger than the background each app's theme sets, and stronger than a phone owner's wallpaper, so <code>theme-dark bg-blush</code> keeps its blush pink, and <code>pov-shane bg-sage</code> shows sage even on Shane's phone. Keep it when you copy a line.</p>
+<p>The <code>div.mob</code> at the start makes a wallpaper stronger than the background each app's theme sets, and stronger than the POV character's wallpaper, so <code>theme-dark bg-blush</code> keeps its blush pink, and <code>pov-shane bg-sage</code> shows sage even on Shane's phone. Keep it when you copy a line.</p>
 
 </details>
 
@@ -1453,7 +1453,7 @@
 <details>
 <summary>How it works: readable grey words on a wallpaper</summary>
 
-<p>WhatsApp already puts its date lines on little boxes. In Twitter/X and Instagram DMs the small grey words (date lines, "Edited", "Seen", the names over group messages, the "replied" lines and Instagram's shared-story boxes) are always shaped as small rounded boxes too, so a wallpaper never moves anything. Date lines sit in the middle, and your own "Edited", "Seen" and replies sit on the right:</p>
+<p>WhatsApp already puts its date lines on little boxes. In Twitter/X and Instagram DMs the small grey words (date lines, "Edited", "Seen", the names over group messages, the "replied" lines and Instagram's shared-story boxes) are always shaped as small rounded boxes too, so a wallpaper never moves anything. Date lines sit in the middle, and the POV character's "Edited", "Seen" and replies sit on the right:</p>
 
 <pre><code>#workskin div.mob.twdm .mob-sys,
 #workskin div.mob.twdm .edited,
@@ -1555,7 +1555,7 @@
 #workskin div.mob.imsg[class*=" bg-"] p.quote,
 #workskin div.mob.imsg:has(&gt; .chat-wall) p.quote { background-color: rgba(255, 255, 255, 0.85); color: #6c6c70; }</code></pre>
 
-<p><code>[class*=&quot; bg-&quot;]</code> means "a chat with a class starting <code>bg-</code>", so it covers every wallpaper word, including ones you add yourself, and <code>:has(&gt; .chat-wall)</code> covers a one-off picture. A chat with neither stays plain. A phone owner's wallpaper from their profile doesn't switch these on, so a profile that gives iMessage, Twitter/X or Instagram DMs a wallpaper adds its own fill. Twitter/X's message bar and the buttons along the bottom keep the chat's own colour under them:</p>
+<p><code>[class*=&quot; bg-&quot;]</code> means "a chat with a class starting <code>bg-</code>", so it covers every wallpaper word, including ones you add yourself, and <code>:has(&gt; .chat-wall)</code> covers a one-off picture. A chat with neither stays plain. The POV character's wallpaper from their profile doesn't switch these on, so a profile that gives iMessage, Twitter/X or Instagram DMs a wallpaper adds its own fill. Twitter/X's message bar and the buttons along the bottom keep the chat's own colour under them:</p>
 
 <pre><code>#workskin div.mob.twdm[class*=" bg-"] .footer,
 #workskin div.mob.twdm[class*=" bg-"] .nav,

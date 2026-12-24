@@ -505,7 +505,7 @@
 
 <pre><code>&lt;p class="mob-header"&gt;&lt;span class="avatar"&gt;&lt;span class="pfp"&gt;&lt;img class="landscape" src="https://images.squidge.org/images/2026/12/05/HockeyBlur.png" alt="Group picture, a blurred photo of a hockey game"&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="hide"&gt;, &lt;/span&gt;gays and europeans (and hayden)&lt;span class="hide"&gt; - &lt;/span&gt;&lt;span&gt;iMessage group&lt;/span&gt;&lt;/p&gt;</code></pre>
 
-<p>A group without its own picture shows two of its members instead, overlapping. Wrap two <code>avatar</code> spans in an <code>avatars</code> span, the same as an Instagram group (see <a href="instagram.html#heading">Instagram DM Window</a>). Each one takes a picture, initials with a colour, or a profile:</p>
+<p>A group without its own picture shows two of its members instead, overlapping. Wrap two <code>avatar</code> spans in an <code>avatars</code> span. Each one takes a picture, initials with a colour, or a profile:</p>
 
 <div class="mob imsg pov-shane">
   <p class="mob-header"><span class="avatars"><span class="hide">Profile pictures </span><span class="avatar"><span class="pfp pfp-ilya"></span></span><span class="avatar"><span class="pfp pfp-hayden"></span></span></span><span class="hide">, </span>gays and europeans (and hayden)<span class="hide"> - </span><span>iMessage group</span></p>
@@ -827,7 +827,7 @@
 
 <p><strong>Note:</strong> a wallpaper covers the light or dark theme's background, so pick a pale one for <code>theme-light</code> and a dark one for <code>theme-dark</code>. The bubbles and text keep their theme colours on top of it.</p>
 
-<p>A phone owner's wallpaper from their profile (see <a href="core.html#heading">Character Profiles</a>) works here too: add <code>#workskin .mob.imsg.pov-yuna</code> to the start of their wallpaper line, with a comma after it.</p>
+<p>The POV character's wallpaper from their profile (see <a href="core.html#heading">Character Profiles</a>) works here too: add <code>#workskin .mob.imsg.pov-yuna</code> to the start of their wallpaper line, with a comma after it.</p>
 
 <p>For a picture you only want behind one chat, put <code>&lt;p class=&quot;chat-wall&quot;&gt;&lt;img src=&quot;LINK&quot; alt=&quot;&quot;&gt;&lt;/p&gt;</code> as the very first thing in the chat, before the header. It needs no CSS of your own, and the small grey words get their boxes on it too.</p>
 
@@ -1107,7 +1107,7 @@
 
 <h4>Delivered and Read</h4>
 
-<p>iMessage shows a little status line under your last message. Add it with <code>status</code>, straight after the message it belongs to, and write "Delivered", "Read 12:04 AM" or whatever you like:</p>
+<p>iMessage shows a little status line under the POV character's last message. Add it with <code>status</code>, straight after the message it belongs to, and write "Delivered", "Read 12:04 AM" or whatever you like:</p>
 
 <div class="mob imsg">
   <div class="mob-body">

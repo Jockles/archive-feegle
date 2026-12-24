@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 23: Email | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=f3c54e26" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=0d6d1190" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -350,7 +350,7 @@
 
 <p>If the earlier email had attachments, its Attached line goes at the bottom of its own text, as the last paragraph inside its <code>quote</code>. It's built the same as the Attached line at the top, and sits plain inside the quote, with no line or box of its own.</p>
 
-<p>It's the same <code>quote</code> as a replied-to message in iMessage, WhatsApp and Twitter DMs. Every look in this chapter shows it the way its own app did: a grey bar down the side, or a line across the top.</p>
+<p>Every look in this chapter shows it the way its own app did: a grey bar down the side, or a line across the top.</p>
 
 <h5 id="s23-1-3-7">23.1.3.7 Email Threads</h5>
 
@@ -374,7 +374,7 @@
 
 <h3 id="s23-2">23.2 Long Emails</h3>
 
-<p>Every email scrolls once it gets long, in every look, the same as the chats. Here's a really long one, so you can see the scroll bar:</p>
+<p>Every email scrolls once it gets long, in every look. Here's a really long one, so you can see the scroll bar:</p>
 
 <div class="mob mail">
   <p class="mail-header"><span>_ X</span><span class="hide"> - </span>Terms and conditions</p>
@@ -858,7 +858,7 @@
 
 <h5 id="s23-4-2-1">23.4.2.1 Top Bar</h5>
 
-<p>The bar along the top of the app is a <code>mob-header</code>, the same as the other apps. It has a <code>back</code> arrow on the left, and a <code>btns</code> span with the archive, delete, unread and menu buttons on the right. It's optional, so leave it out if you'd rather start with the subject:</p>
+<p>The bar along the top of the app is a <code>mob-header</code> line. It has a <code>back</code> arrow on the left, and a <code>btns</code> span with the archive (<code>ic-archive</code>), delete (<code>ic-delete</code>), unread (<code>ic-unread</code>) and menu (<code>ic-menu</code>) buttons on the right. It's optional, so leave it out if you'd rather start with the subject:</p>
 
 <div class="mob gm">
   <p class="mob-header">
@@ -999,11 +999,11 @@
 &lt;/table&gt;</code></pre>
 
 <ul>
-  <li><code>gm-pfp</code> is the round picture. Without an image it shows initials, and <code>colour1</code> to <code>colour10</code> give it a colour. Give each person the same colour every time.</li>
+  <li><code>gm-pfp</code> is the round picture, and <code>gm-pfp-cell</code> is the cell of the table it sits in. Without an image it shows initials, and <code>colour1</code> to <code>colour10</code> give it a colour. Give each person the same colour every time.</li>
   <li><code>gm-from</code> is the sender's name. The <code>gm-address</code> span after it is their email address. The phone app doesn't show it, so it's hidden, but keep it in: readers with the work skin off still see it, and you can show it with the CSS (see <a href="email-css.html#s24-4-2-1">Sender Header</a> in the Email CSS chapter).</li>
   <li><code>gm-date</code> is the date and time, straight after the name.</li>
   <li><code>gm-to</code> is the "to Mom, Ilya" line. Write the names of everyone it went to, with "me" for the POV character - Shane sent this one, so he isn't in it.</li>
-  <li><code>gm-btns</code> holds the icons on the right: the emoji face, the reply arrow and the three dots. The emoji is optional.</li>
+  <li><code>gm-btns</code> holds the icons on the right: the emoji face (<code>ic-emoji</code>), the reply arrow (<code>ic-reply</code>) and the three dots (<code>ic-more</code>). The emoji is optional.</li>
 </ul>
 
 <details>

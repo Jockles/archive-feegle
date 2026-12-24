@@ -7,7 +7,7 @@
   <title>Megaskin, Chapter 8: WhatsApp CSS | jockles.com</title>
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="megaskin.css?v=f3c54e26" id="creator-style">
+  <link rel="stylesheet" href="megaskin.css?v=0d6d1190" id="creator-style">
   <link rel="stylesheet" href="css/example-profiles.css?v=854e00fd" id="creator-style-profiles">
 </head>
 <body>
@@ -99,7 +99,7 @@
   <li><a href="#s8-9">8.9 Taking Parts Out</a></li>
 </ul>
 
-<p>This chapter goes through the CSS for the WhatsApp chats in the <a href="whatsapp.html">WhatsApp</a> chapter. WhatsApp is a much bigger module than iMessage - it has headers, galleries, link cards and wallpapers - but it's built the same way, so if you've read the iMessage CSS chapter, a lot of this will look familiar. Where something works exactly like it does in iMessage, I'll point you back there rather than explain it twice.</p>
+<p>This chapter goes through the CSS for the WhatsApp chats in the <a href="whatsapp.html">WhatsApp</a> chapter. WhatsApp is a big module: it has headers, galleries, link cards and wallpapers.</p>
 
 <p>Each part starts with the CSS itself and a line or two on what it does. The <strong>Options</strong> boxes show what you can safely change, and the <strong>How it works</strong> boxes go through the rules a line at a time, if you want to learn how it's put together.</p>
 
@@ -300,12 +300,12 @@
 
 #workskin .wa .in { margin-right: auto; background: #ffffff; }</code></pre>
 
-<p>The bubbles work like iMessage's: <code>display: table</code> makes them fit their words, and <code>auto</code> margins push them to one side.</p>
+<p>The bubbles are tables: <code>display: table</code> makes them fit their words, and <code>auto</code> margins push them to one side.</p>
 
 <details>
-<summary>How it works: what's different from iMessage</summary>
+<summary>How it works: the bubble's shape and shadow</summary>
 
-<p>The differences are:</p>
+<p>The bubble rule also has:</p>
 
 <ul>
   <li><code>min-width: 90px</code>, so even a one-word bubble is wide enough for the time and ticks underneath.</li>
