@@ -3079,7 +3079,7 @@
       if (m.link) parts.push(["link"]);
       // a shared story: the story in an outlined box, then the words sent with it (work saved before had only the box, in the text)
       var story = m.shared ? (m.storyText === undefined ? m.text : m.storyText) : "", said = m.shared && m.storyText === undefined ? "" : m.text;
-      if (t(story)) parts.push(["igdm-shared" + (out ? " me" : ""), fmt(story)]); // the POV character's story box goes on the right
+      if (t(story)) parts.push(["igdm-shared" + (out ? (m.sharedMeOld ? " me" : " out") : ""), fmt(story)]); // the POV character's story box goes on the right (older HTML said "me", and keeps it)
       if (t(said)) parts.push(["msg " + side, fmt(editedWords(m, said))]);
       if (t(m.voice)) parts.push(["msg " + side + " voice", voiceSpans(m)]);
       }
@@ -7548,7 +7548,7 @@
         if (who) m.from = who.id; else if (cout && char(b.pov)) m.from = b.pov; else (cout ? mine : callers).push(m); // the caller in a chat between two is found at the end
         b.msgs.push(m); return;
       }
-      var card = is(p, "div.post"), lnk = is(p, "div.link-card"), sh = is(p, "p.igdm-shared"), out = p.classList.contains(sh ? "me" : "out");
+      var card = is(p, "div.post"), lnk = is(p, "div.link-card"), sh = is(p, "p.igdm-shared"), shMe = sh && p.classList.contains("me"), out = shMe || p.classList.contains("out");
       var gal = is(p, "div.msg.gallery") ? galleryBack(p, "igdm") : null;
       if (!card && !lnk && !sh && !gal && !is(p, "p.msg")) no();
       if (!sh && !out && !p.classList.contains("in")) no();
@@ -7560,7 +7560,7 @@
       else if (gal) { if (gal.rest.length) no(); name = gal.name; galleryInto(m, gal); }
       else {
         var ns = inl(p); name = labelOf(ns);
-        if (sh) { m.shared = true; m.storyText = textBack(ns); }
+        if (sh) { m.shared = true; m.storyText = textBack(ns); if (shMe) m.sharedMeOld = true; }
         else if (p.classList.contains("voice")) m.voice = voiceBack(ns);
         else { m.text = textBack(ns); if (editNext) { m.edited = true; editedBack(m); editNext = null; } }
       }
