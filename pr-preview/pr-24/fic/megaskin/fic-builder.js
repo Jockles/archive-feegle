@@ -4963,30 +4963,39 @@
         (isProfile(qc) ? accField(X + ".acc", qc, "tb") : "") + field(X + ".text", "", { type: "area", rows: 2, ph: "What they asked, one paragraph per line" }) + "</div>";
     }).join(""), ans = m.asks.length > 0;
     // the original post, then each reblog: a name, what they wrote, and their pictures or video
+    // a reblog's fold says whose post it reblogged: the blog (person and account) just before it
+    function blogOf(who, acc) { var w = char(who); return w ? tbName(w, accOf(w, acc, "tb")) : ""; }
+    function rbTitle(k) { var pe = m.tbChain[k - 1], n = pe ? blogOf(pe.who, pe.acc) : ""; return "Reblogged from" + (n ? " " + esc(n) : ""); }
+    function moveBtns(k) {
+      var n = m.tbChain.length, a = bi + ":" + mi + ":" + k;
+      return (k > 1 ? btn("tbr-up:" + a, "&uarr;", "Move this reblog up") : "") + (k > 0 && k < n - 1 ? btn("tbr-down:" + a, "&darr;", "Move this reblog down") : "");
+    }
     m.tbChain.forEach(function (e, k) {
-      var X = P + ".tbChain." + k;
+      var X = P + ".tbChain." + k, ec = char(e.who);
       if (k === 1) h.push('<div class="fb-reblogs">');
-      if (e.fold) { h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn("tbe-fold:" + bi + ":" + mi + ":" + k, false, k === 0 ? "Original post" : "Reblog", gist(e.who, e.text)) + btn("tbr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div></div>"); return; }
-      h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn("tbe-fold:" + bi + ":" + mi + ":" + k, true, k === 0 ? "Original post" : "Reblog") + "</div>" +
-        '<div class="fb-row">' + field(X + ".who", "", { type: "select", re: true, options: castOptions() }) + btn("tbr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
-        (m.open && !old ? tbBlogFields(X, e, "5h ago", true) : "") + (k === 0 ? askBoxes : "") +
+      if (e.fold) { h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn("tbe-fold:" + bi + ":" + mi + ":" + k, false, k === 0 ? "Original post" : rbTitle(k), gist(e.who, e.text)) + moveBtns(k) + btn("tbr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div></div>"); return; }
+      h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn("tbe-fold:" + bi + ":" + mi + ":" + k, true, k === 0 ? "Original post" : rbTitle(k)) + moveBtns(k) + btn("tbr-del:" + bi + ":" + mi + ":" + k, "&times;", "Remove") + "</div>" +
+        '<div class="fb-row">' + field(X + ".who", "", { type: "select", re: true, options: castOptions() }) + "</div>" +
+        // everything a reblog can have is in its fold (old style has no badge, checkmarks or time of its own)
+        (!old ? tbBlogFields(X, e, "5h ago", true) : isProfile(ec) ? accField(X + ".acc", ec, "tb") : "") + (k === 0 ? askBoxes : "") +
         field(X + ".text", k === 0 && ans ? "Answer" : "", { type: "area", rows: 2, ph: k === 0 && ans ? "The answer, one paragraph per line. A line saying [photos] is where the pictures go" : k === 0 ? "The first post, one paragraph per line. A line saying [photos] is where the pictures go" : "What they added. Move a [picture 1] line to where that picture goes" }) +
         tbEntryPics(X, bi, mi, k, e) + "</div>");
     });
     // the last one: the blog whose name is at the top of the post
     // (the reblogs sit under the original post)
-    var lastAct = "tbe-fold:" + bi + ":" + mi + ":" + m.tbChain.length, lastName = chain ? "Reblog" : "Original post";
+    var lastAct = "tbe-fold:" + bi + ":" + mi + ":" + m.tbChain.length, lastName = chain ? rbTitle(m.tbChain.length) : "Original post";
     if (m.tbChain.length === 1) h.push('<div class="fb-reblogs">');
-    if (quietBox && chain) { /* reblogged without commentary: no entry of their own */ }
+    // reblogged without commentary: the newest reblog's fold holds just who reblogged it from whom
+    if (quietBox && chain && !m.ownFold) h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn(lastAct, true, lastName) + btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") + "</div>" + rbFields + "</div>");
     else if (m.ownFold) h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn(lastAct, false, lastName, gist(m.from, m.text)) + (chain ? btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") : "") + "</div></div>");
     else h.push('<div class="fb-acct"><div class="fb-row">' + foldBtn(lastAct, true, lastName) + (chain ? btn("tbr-del:" + bi + ":" + mi + ":" + m.tbChain.length, "&times;", "Remove") : "") + "</div>" +
       (quietBox ? "" : '<div class="fb-row">' + field(P + ".from", "", { aria: "Who it's from", type: "select", re: true, options: castOptions() }) + "</div>" + (isProfile(c) ? accField(P + ".acc", c, "tb") : "")) + (chain ? "" : askBoxes) +
       field(P + ".text", ans && !chain ? "Answer" : "", { type: "area", rows: 2, ph: ans && !chain ? "The answer, one paragraph per line. A line saying [photos] is where the pictures go" : chain ? "What they added (leave it empty for a reblog with no comment)" : "What they posted, one paragraph per line. A line saying [photos] is where the pictures go" }) +
       pictureRows(P, bi, mi, m, 10, true) + tbVidBtn(m, bi + ":" + mi, !chain) + tbVidFields(P, m, bi + ":" + mi) +
       (m.photos.length > 1 && m.vidMode !== "still" ? field(P + ".rows", "Pictures per row", { ph: "1 3w 2w (one, then three, then two: w wide, t tall)" }) : "") +
-      (m.photos.length ? field(P + ".tbLead", "Hidden line before the pictures", { ph: "Gifset: 6 gifs" }) : "") + (old ? "" : tbLinkFields(P, m)) + "</div>");
+      (m.photos.length ? field(P + ".tbLead", "Hidden line before the pictures", { ph: "Gifset: 6 gifs" }) : "") + (old ? "" : tbLinkFields(P, m)) + (chain ? rbFields : "") + "</div>");
     // old style: an ask couldn't be reblogged, so a post with one gets no more reblogs (HTML that has both keeps them)
-    h.push((old && m.asks.length ? '<p class="fb-note">Old style asks couldn\'t be reblogged. Take the ask off to add a reblog.</p>' : btn("tbr-add:" + bi + ":" + mi, "+ Reblog")) + (chain ? "</div>" : "") + rbFields);
+    h.push((old && m.asks.length ? '<p class="fb-note">Old style asks couldn\'t be reblogged. Take the ask off to add a reblog.</p>' : btn("tbr-add:" + bi + ":" + mi, "Add reblog")) + (chain ? "</div>" : rbFields));
     if (m.open) {
       h.push('<div class="fb-extras">');
       {
@@ -10124,11 +10133,15 @@
       return all.concat(out.map(function (o) { return o.kind === "text" ? story(o.h) || rawBlock(o.h) : rawBlock(o.h); }));
     }, []);
   }
+  // a file just opened: each Tumblr reblog starts folded up under its original post
+  function foldReblogs(blocks) {
+    blocks.forEach(function (b) { if (/^tb/.test(b.type)) (b.msgs || []).forEach(function (m) { if (m.tbChain && m.tbChain.length) { m.tbChain.forEach(function (e, k) { if (k) e.fold = true; }); m.ownFold = true; } }); });
+  }
   // fromBox: typed or pasted in the HTML box, so it's the same work, just changed
   function readHTML(text, fromBox) {
     var i = text.lastIndexOf("<!-- " + MARK);
     if (i >= 0) {
-      try { var d = JSON.parse(text.slice(i + 5 + MARK.length, text.lastIndexOf("-->")).trim()); if (!d.cast || !d.blocks) throw 0; S = d; S.blocks.forEach(oldFeed); if (S.pasted) S.pasted = joinPasted("", S.pasted); rerender(); return true; }
+      try { var d = JSON.parse(text.slice(i + 5 + MARK.length, text.lastIndexOf("-->")).trim()); if (!d.cast || !d.blocks) throw 0; S = d; S.blocks.forEach(oldFeed); if (!fromBox) foldReblogs(S.blocks); if (S.pasted) S.pasted = joinPasted("", S.pasted); rerender(); return true; }
       catch (err) { alert("That file looks like it was saved from here, but it's been changed, so it can't be opened."); return false; }
     }
     // a whole web page (like a work downloaded from AO3) has a head, a title and so on: the 'edit work' box never does
@@ -10138,7 +10151,7 @@
     }
     if (!fromBox && S.blocks.length && !confirm("Open this HTML? It replaces the chats here, so save your HTML first if you want to keep them. Your cast stays.")) return false;
     var blocks = readPieces(text);
-    if (!fromBox) blocks.forEach(function (b, k) { b.fold = k > 0; });
+    if (!fromBox) { blocks.forEach(function (b, k) { b.fold = k > 0; }); foldReblogs(blocks); }
     S.blocks = blocks;
     // the first translation's number says how many came before it
     var tn = (text.match(/href="#t\d+"/g) || []).map(function (x) { return +x.match(/\d+/)[0]; });
@@ -10338,6 +10351,11 @@
         // the new reblog is by someone else
         var nextC = S.cast.filter(function (x) { return x.id !== m.from; })[0];
         if (nextC) { m.from = nextC.id; m.acc = ""; }
+        break;
+      }
+      case "tbr-up": case "tbr-down": {
+        var ka = +n[2], kb = ka + (act === "tbr-up" ? -1 : 1);
+        if (ka > 0 && kb > 0 && ka < m.tbChain.length && kb < m.tbChain.length) { var sw = m.tbChain[ka]; m.tbChain[ka] = m.tbChain[kb]; m.tbChain[kb] = sw; }
         break;
       }
       case "tbr-del":
