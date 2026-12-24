@@ -270,7 +270,7 @@
 
       <fieldset>
         <legend>1. Cast <span class="tut-help" tabindex="0"><span>You don't need to add everyone here: anyone named in a 'Type or paste messages' box is added for you. Press a name to fold their box.</span></span></legend>
-        <p class="hint">Everyone who sends a message. One-offs are written straight into the chat, so they need no CSS. Profiles keep a character the same in every chat and every app, and the profile CSS goes into your work skin (see <a href="core.html#character-profiles">Character Profiles</a>). The example profiles are already in the skin.</p>
+        <p class="hint">Everyone who sends a message. One-offs are written straight into the chat, so they need no CSS. Profiles keep a character the same in every chat and every app, and the profile CSS goes into your work skin (see <a href="core.html#character-profiles">Character Profiles</a>). 'Copy the CSS' puts in every profile your chats use, example ones too.</p>
         <p class="hint">For an easier way to make a full character profile, with every option and a preview of it in every app, use the <a href="profile-maker.html">Profile Maker</a>. Then paste or open its CSS here with "+ Add existing profiles".</p>
         <div id="fb-cast"></div>
         <p id="fb-cast-btns"><button type="button" data-act="cast-add">+ Add a character</button>
@@ -332,7 +332,7 @@
       <h3>Preview <span class="tut-help" tabindex="0"><span>This is how your chats look with the default megaskin. It changes as you type.</span></span></h3>
       <div class="fb-preview"><div id="workskin"></div></div>
 
-      <h3>3. Copy <span class="tut-help" tabindex="0"><span>'Copy the HTML' copies it all, ready for AO3. Paste a chapter's HTML here to edit its chats (add profiles first). The <a href="index.html">tutorial</a> shows where each goes.</span></span></h3>
+      <h3>3. Copy <span class="tut-help" tabindex="0"><span>'Copy the HTML' copies all your chats. On AO3, press HTML above your chapter's text box (not Rich Text) and paste it in. You can also paste a chapter's HTML here to edit its chats (add profiles first).</span></span></h3>
       <p id="fb-copy"><button type="button" data-act="copy-html">Copy the HTML</button></p>
       <textarea id="fb-html" aria-label="HTML" spellcheck="false"></textarea>
       <p class="hint" id="fb-html-status" role="status"></p>
@@ -356,7 +356,7 @@
 <script src="skin-css.js?v=4"></script>
 <script src="class-names.js?v=27"></script>
 <script src="fic-builder-examples.js?v=147"></script>
-<script src="fic-builder.js?v=433"></script>
+<script src="fic-builder.js?v=434"></script>
 <script src="tutorial.js?v=6"></script>
 <script>
 Tutorial([
@@ -377,7 +377,7 @@ Tutorial([
   { title: "Look at the preview", target: ".fb-preview",
     text: "<p>The preview shows how your chat looks with the default megaskin. It changes as you type, so you can try things out and see what they do.</p>" },
   { title: "Copy it", target: "#fb-copy",
-    text: "<p>Happy with it? Press <b>'Copy the HTML'</b>. The <a href=\"index.html\">tutorial</a> explains where it goes.</p><p>Download your files too (at the top, under <b>'Your work'</b>), so you can carry on later.</p>" },
+    text: "<p>Happy with it? Press <b>'Copy the HTML'</b>. On AO3, open your chapter, press <b>HTML</b> above the text box (not Rich Text), and paste it where you want the chat to go.</p><p>Download your files too (at the top, under <b>'Your work'</b>), so you can carry on later.</p>" },
   { title: "Copy the CSS", target: "#fb-skin",
     text: "<p>Press <b>'Copy the CSS'</b> for a work skin with just what your chats use. On AO3, go to Dashboard &gt; Skins &gt; Create Work Skin, paste it into the CSS box and submit. Then pick it under Associations when you post.</p><p>Added a chat in another app? Copy it again, as the skin only has the apps you've used. That's it, you've made a chat!</p>" }
 ]);
