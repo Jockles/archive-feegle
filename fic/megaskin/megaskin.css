@@ -1227,7 +1227,9 @@
    <p class="who pfp-rose unsaved">~ <span class="name pfp-rose"><span class="hide">Rose</span></span><span class="hide"> </span><span class="wa-no pfp-rose"><span class="hide">+1 613 555 0142</span></span><span class="hide">:</span></p>
    In a one-to-one chat the number is the chat's name: <p class="mob-header unsaved"> ... <span class="chat-name"><span class="wa-no pfp-rose"><span class="hide">+1 613 555 0142</span></span></span>
    In a reply: <p class="quote pfp-rose unsaved"> ... <b>~ <span class="name pfp-rose"><span class="hide">Rose</span></span></b> ... */
-#workskin .wa .mob-header .chat-name .wa-no{float:none;margin:0;font-weight:inherit;color:inherit}
+#workskin .wa .mob-header .chat-name .wa-no,#workskin .wa .mob-header>.wa-no{float:none;margin:0;font-weight:inherit;color:inherit}
+/* in a header with no picture, the number is the same size as a typed name */
+#workskin .wa .mob-header>span.wa-no{display:inline;font-size:1em;opacity:1;color:inherit}
 /* the little pointed corner on the first bubble of a run: add "tail" next to in or out */
 #workskin .wa .msg.tail{position:relative}
 #workskin .wa .in.tail{border-top-left-radius:0}
