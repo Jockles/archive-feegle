@@ -3093,7 +3093,7 @@
 
   // ---------- Twitter/X posts ----------
 
-  var POLL_SIZES = [0, 10, 20, 25, 30, 33, 40, 50, 60, 67, 70, 75, 80, 90, 100];
+  var POLL_SIZES = [0, 10, 20, 25, 30, 33, 40, 50, 60, 67, 70, 75, 80, 90, 100, 5]; // (5 last: a tie between two sizes goes to the one that comes first here)
   function twText(text) {
     // hashtags and @mentions go blue, and a new line in the box is a new line in the tweet
     return fmt(t(text)).replace(/(^|[\s(])([#@][A-Za-z0-9_]+)/g, '$1<span class="fake-link">$2</span>').replace(/\n/g, "<br>");
@@ -3114,11 +3114,13 @@
     return opts.map(function (o, j) { var v = t(row[j]).replace(/%$/, ""); return /^\d{1,3}(\.\d+)?$/.test(v) ? +v : o.pct || 0; });
   }
   // a Tumblr poll: the bar is tb-bar, and the vote shows the voter's picture after it (set while a Tumblr post is written or read)
-  var pollTb = null;
+  // (Twitter/X got its 5% bar later: a poll read from older HTML that didn't use it keeps the sizes it had)
+  var pollTb = null, pollNo5 = false;
+  function pollSize(pct, no5) { return POLL_SIZES.reduce(function (a, b) { return no5 && b === 5 ? a : Math.abs(b - pct) < Math.abs(a - pct) ? b : a; }); }
   function pollResults(opts, pcts, tap, vote, tick) {
     var top = Math.max.apply(null, pcts), won = false;
     return opts.map(function (o, i) {
-      var pct = pcts[i], size = (pollTb ? POLL_SIZES.concat([5]) : POLL_SIZES).reduce(function (a, b) { return Math.abs(b - pct) < Math.abs(a - pct) ? b : a; });
+      var pct = pcts[i], size = pollSize(pct, !pollTb && pollNo5);
       var win = !tap && !won && pct === top; if (win) won = true;
       var on = (tap || tick) && i === vote;
       if (pollTb) return '<p class="opt results' + (win ? " win" : "") + " p" + size + '"><span class="tb-bar">' + esc(o.text) + '</span><span class="hide"> - </span>' + (on && pollTb.who ? circle("voted", pollTb.who, null) : "") + '<span class="pct">' + pct + "%</span></p>";
@@ -3130,7 +3132,8 @@
     if (!m.pollKind) m.pollKind = m.pollTap ? "tap" : pollOpts(m).some(function (o) { return o.pct !== null; }) ? "results" : "open";
     return m.pollKind;
   }
-  function twPoll(m) {
+  function twPoll(m) { pollNo5 = !!m.pollNo5; try { return twPoll0(m); } finally { pollNo5 = false; } }
+  function twPoll0(m) {
     var opts = pollOpts(m);
     if (!opts.length) return [];
     var kind = pollKind(m), done = kind !== "open", tap = kind === "tap";
@@ -7732,6 +7735,12 @@
     var c = slugIn(v) ? personBySlug(slugIn(v)) : byCircle(v); if (pollTb.who && pollTb.who !== c) no(); pollTb.who = c; return true;
   }
   function pollBack(ks, m) {
+    // older Twitter/X HTML, from before the 5% bar: a small result on another size keeps it
+    if (!pollTb && ks[0]) {
+      var rs = ks.filter(function (k) { return is(k, "p.opt.results"); });
+      if (is(ks[0], "details.vote, div.poll")) rs = Array.prototype.slice.call(ks[0].querySelectorAll("p.opt.results"));
+      if (rs.some(function (o) { var pc = o.querySelector(".pct"), v = pc ? parseFloat(pc.textContent) : NaN; return !isNaN(v) && pollSize(v) === 5 && !o.classList.contains("p5"); })) m.pollNo5 = true;
+    }
     // a poll: still open, or with its results
     if (is(ks[0], "p.opt")) {
       m.hasPoll = true;
