@@ -9875,7 +9875,7 @@
       var app = n.nodeType === 1 && (appOf(n) || appOf((renamedEls([n]) || [n])[0])), last = pieces[pieces.length - 1];
       if (app && READERS[app]) {
         // single tweets and single posts are a run of boxes, one after another
-        if ((app === "twone" || app === "twcone" && n.classList.contains("twc12") === (last && last.els && last.els[0].classList.contains("twc12")) || app === "ig" && !n.classList.contains("ig-feed") || app === "fb" && !n.classList.contains("fb-feed") || app === "tb" && !n.classList.contains("tb-feed") && tbRunCls(n) === (last && last.els ? tbRunCls(last.els[0]) : "") || app === "rd" && !n.classList.contains("app")) && !rest.trim() && last && last.els && appOf(last.els[0]) === app && !last.els[0].classList.contains("ig-feed") && !(app === "rd" && last.els[0].classList.contains("app"))) last.els.push(n);
+        if ((app === "twone" || app === "twcone" && n.classList.contains("twc12") === (last && last.els && last.els[0].classList.contains("twc12")) || app === "ig" && !n.classList.contains("ig-feed") || app === "fb" && !n.classList.contains("fb-feed") || app === "tb" && !n.classList.contains("tb-feed") && tbRunCls(n) === (last && last.els ? tbRunCls(last.els[0]) : "") || app === "rd" && !n.classList.contains("app")) && !rest.trim() && last && last.els && appOf(last.els[0]) === app && !last.els[0].classList.contains("ig-feed") && !(app === "rd" && last.els[0].classList.contains("app")) && !(app === "fb" && (last.els[0].classList.contains("fb-feed") || last.els[0].className !== n.className))) last.els.push(n);
         else { flush(); pieces.push({ els: [n] }); }
       } else if (n.nodeType === 1) rest += n.outerHTML;
       else if (n.nodeType === 3) rest += esc(n.nodeValue);
